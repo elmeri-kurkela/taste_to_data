@@ -15,9 +15,10 @@ export const DefaultSlider = () => {
         </SliderMark>
       ))}
       <SliderTrack>
-        <SliderFilledTrack />
+        <SliderFilledTrack bg="primary" />
       </SliderTrack>
-      <SliderThumb />
+      <SliderThumb bg="secondary" _focus={{ boxShadow: "none" }} />
+      <Slider />
     </Slider>
   )
 }

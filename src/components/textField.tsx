@@ -9,7 +9,7 @@ const TextField = ({ text, placeholder }: TextFieldProps) => {
   return (
     <FormControl>
       <FormLabel>{text}</FormLabel>
-      <Input placeholder={placeholder} />
+      <Input placeholder={placeholder}/>
     </FormControl>
   )
 }

@@ -8,9 +8,9 @@ type DefaultButtonProps = {
 export const DefaultButton = ({ text, onClick }: DefaultButtonProps) => {
   return (
     <Button
-      bg="#FFDF3F"
       rounded="3xl"
       size={{ base: "md", md: "lg" }}
+      bg="primary"
       color="black"
       variant="outline"
       onClick={onClick}

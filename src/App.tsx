@@ -1,9 +1,12 @@
-import { Button } from "@chakra-ui/react"
+import { DefaultButton } from "./components/button"
+import { DefaultSlider } from "./components/slider"
 
 function App() {
   return (
     <div>
-      <Button bg="primary">Press Me</Button>
+      <h1>Tasting Form</h1>
+      <DefaultButton text="Press Me"></DefaultButton>
+      <DefaultSlider></DefaultSlider>
     </div>
   )
 }

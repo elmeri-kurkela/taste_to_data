@@ -5,11 +5,11 @@ type TextFieldProps = {
   placeholder?: string
 }
 
-const TextField = ({ text, placeholder = "Enter value" }: TextFieldProps) => {
+const TextField = ({ text, placeholder }: TextFieldProps) => {
   return (
     <FormControl>
       <FormLabel>{text}</FormLabel>
-      <Input placeholder={placeholder} />
+      <Input placeholder={placeholder}/>
     </FormControl>
   )
 }

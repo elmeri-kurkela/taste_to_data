@@ -20,7 +20,7 @@ Follow these steps to clone the project from GitHub and set it up locally.
 2. Clone the repository from GitHub:
 
 ```bash
-git clone https://github.com/<your-username>/taste_to_data.git
+git clone https://github.com/elmeri-kurkela/taste_to_data.git
 ```
 
 3. Navigate into the project folder:

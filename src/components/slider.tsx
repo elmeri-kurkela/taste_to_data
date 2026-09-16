@@ -18,7 +18,6 @@ export const DefaultSlider = () => {
         <SliderFilledTrack bg="primary" />
       </SliderTrack>
       <SliderThumb bg="secondary" _focus={{ boxShadow: "none" }} />
-      <Slider />
     </Slider>
   )
 }

@@ -1,13 +1,9 @@
-import Button from "./components/button"
+import { Button } from "@chakra-ui/react"
 
 function App() {
   return (
     <div>
-      <Button
-        text="Press Me"
-        onClick={() => console.log("I've been pressed")}
-      ></Button>
-      <button>Press Me</button>
+      <Button>Press Me</Button>
     </div>
   )
 }

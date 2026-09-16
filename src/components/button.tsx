@@ -1,22 +1,21 @@
-import type { MouseEventHandler } from "react"
+import { Button } from "@chakra-ui/react"
 
-type ButtonProps = {
+type DefaultButtonProps = {
   text: string
-  onClick: MouseEventHandler<HTMLButtonElement>
+  onClick?: () => void
 }
 
-const Button = ({ text, onClick }: ButtonProps) => {
+export const DefaultButton = ({ text, onClick }: DefaultButtonProps) => {
   return (
-    <button
-      type="button"
-      style={{
-        margin: "10px",
-      }}
+    <Button
+      bg="#FFDF3F"
+      rounded="3xl"
+      size={{ base: "md", md: "lg" }}
+      color="black"
+      variant="outline"
       onClick={onClick}
     >
       {text}
-    </button>
+    </Button>
   )
 }
-
-export default Button

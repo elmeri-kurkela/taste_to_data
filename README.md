@@ -1,69 +1,75 @@
-# Taste to Data
+# React + TypeScript + Vite
 
-A TypeScript-based web project for Kampus brewery.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Tech Stack
+Currently, two official plugins are available:
 
-- TypeScript
-- Node.js
-- React
-- npm
-- PostgreSQL
-- ESLint / Prettier (recommended)
-- Optional frontend or dashboard tooling for visualization
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Getting Started
+## React Compiler
 
-Follow these steps to clone the project from GitHub and set it up locally.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-1. Open a terminal in the directory where you want to store the project.
-2. Clone the repository from GitHub:
+## Expanding the ESLint configuration
 
-```bash
-git clone https://github.com/elmeri-kurkela/taste_to_data.git
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
 
-3. Navigate into the project folder:
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```bash
-cd taste_to_data
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
-
-4. Install dependencies:
-
-```bash
-npm install
-```
-
-Example build command:
-
-```bash
-npm run build
-```
-
-If you use a development script:
-
-```bash
-npm run dev
-```
-
-## Development Guidelines
-
-- Prefer strong typing over loosely structured data
-- Keep utilities small and reusable
-- Split data logic from business logic
-- Add tests for parsing and transformation functions
-- Document assumptions in code and README updates
-
-## Contribution
-
-Contributions are welcome. For changes:
-
-1. Create a feature branch
-2. Keep the code modular and typed
-3. Add or update tests when relevant
-4. Document relevant configuration or usage changes
-
-## Notes
-
-This README is intentionally general so the project can evolve into a TypeScript app, data pipeline, API, or analytics tool for taste-related research.

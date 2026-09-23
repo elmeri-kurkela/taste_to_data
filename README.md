@@ -2,6 +2,11 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
 ## Codex CLI
 
 Codex CLI can be used by project contributors to review the code from the terminal. Install it globally with npm:
@@ -21,11 +26,6 @@ Codex should use the repository instructions in [`AGENTS.md`](AGENTS.md). In thi
 ## AGENTS.md
 
 [`AGENTS.md`](AGENTS.md) documents the repository-specific instructions for Codex. It defines Codex's purpose, review scope, and strict read-only boundaries. Reviews should provide actionable findings about correctness, security, performance, accessibility, styling, maintainability, and tests, with the most important issues listed first.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
 ## React Compiler
 
@@ -60,15 +60,15 @@ export default defineConfig([
       // other options...
     },
   },
-])
+]);
 ```
 
 You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from "eslint-plugin-react-x"
-import reactDom from "eslint-plugin-react-dom"
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
   globalIgnores(["dist"]),
@@ -89,5 +89,5 @@ export default defineConfig([
       // other options...
     },
   },
-])
+]);
 ```

@@ -4,6 +4,8 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Codex CLI
 
+https://learn.chatgpt.com/docs?site_locale=en
+
 Codex CLI can be used by project contributors to review the code from the terminal. Install it globally with npm:
 
 ```bash

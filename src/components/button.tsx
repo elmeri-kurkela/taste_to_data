@@ -9,7 +9,7 @@ export const DefaultButton = ({ text, onClick }: DefaultButtonProps) => {
   return (
     <Button
       rounded="3xl"
-      size={{ base: "md", md: "lg" }}
+      size={{ base: "sm", md: "md" }}
       bg="primary"
       color="black"
       variant="outline"

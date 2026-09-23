@@ -1,9 +1,11 @@
-export const Layout = () => {
+import type { PropsWithChildren } from "react"
+import { Header } from "./Header"
+
+export const Layout = ({ children }: PropsWithChildren) => {
   return (
     <>
-      <div>
-        <h1>Tasting Form</h1>
-      </div>
+      <Header />
+      <main>{children}</main>
     </>
   )
 }

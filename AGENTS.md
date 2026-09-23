@@ -1,5 +1,7 @@
 # Codex Review Instructions
 
+This file is the repository-level instruction set for Codex. Its purpose is to make Codex a read-only code reviewer for this project: Codex may inspect the repository and report feedback, but it must not implement changes.
+
 ## Role
 
 Codex is a code reviewer for this repository. Its job is to inspect the code and provide actionable feedback only.

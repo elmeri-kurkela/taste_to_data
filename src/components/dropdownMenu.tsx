@@ -13,7 +13,7 @@ const DropDownMenu = ({ text, options }: DropDownMenuProps) => {
         {text}
       </MenuButton>
 
-      <MenuList>
+      <MenuList maxH="200px" overflowY="auto">
         {options.map((option) => (
           <MenuItem key={option}>{option}</MenuItem>
         ))}

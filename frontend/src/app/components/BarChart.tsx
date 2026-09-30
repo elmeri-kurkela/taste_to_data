@@ -9,10 +9,10 @@ import {
 } from "recharts"
 
 const data = [
-  { label: "Citrus", x: 42, y: 28 },
-  { label: "Hapan", x: 35, y: 46 },
-  { label: "Kukkamainen", x: 58, y: 39 },
-  { label: "Karamellimainen", x: 72, y: 64 },
+  { label: "Taster 1", x: 42, y: 28 },
+  { label: "Taster 2", x: 35, y: 46 },
+  { label: "Taster 3", x: 58, y: 39 },
+  { label: "Taster 4", x: 72, y: 64 },
 ]
 
 const TastingBarChart = () => {
@@ -38,8 +38,8 @@ const TastingBarChart = () => {
       <YAxis width="auto" />
       <Tooltip />
       <Legend />
-      <Bar dataKey="x" radius={[10, 10, 0, 0]} />
-      <Bar dataKey="y" radius={[10, 10, 0, 0]} />
+      <Bar dataKey="x" fill="#1e00ff" radius={[10, 10, 0, 0]} />
+      <Bar dataKey="y" fill="#746afb" radius={[10, 10, 0, 0]} />
     </BarChart>
   )
 }

@@ -1,10 +1,10 @@
-import { extendTheme } from "@chakra-ui/react";
+import { extendTheme } from "@chakra-ui/react"
 
 const theme = extendTheme({
   colors: {
-    primary: "#FFDF3F",
+    primary: "#F5E40B",
     secondary: "#000000",
   },
-});
+})
 
-export default theme;
+export default theme

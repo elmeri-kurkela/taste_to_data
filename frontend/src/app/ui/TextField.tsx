@@ -5,14 +5,11 @@ type TextFieldProps = {
   placeholder?: string
 }
 
-const TextField = ({ text, placeholder }: TextFieldProps) => {
+export const TextField = ({ text, placeholder }: TextFieldProps) => {
   return (
     <FormControl>
       <FormLabel>{text}</FormLabel>
-      <Input placeholder={placeholder}/>
+      <Input placeholder={placeholder} />
     </FormControl>
   )
 }
-
-export default TextField
-

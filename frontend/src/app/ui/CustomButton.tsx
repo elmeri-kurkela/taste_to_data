@@ -5,7 +5,7 @@ type DefaultButtonProps = {
   onClick?: () => void
 }
 
-export const DefaultButton = ({ text, onClick }: DefaultButtonProps) => {
+export const CustomButton = ({ text, onClick }: DefaultButtonProps) => {
   return (
     <Button
       rounded="3xl"

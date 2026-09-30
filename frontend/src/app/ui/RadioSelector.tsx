@@ -54,7 +54,7 @@ function RadioSelector({ options, value, onChange }: RadioSelectorProps) {
   });
 
   return (
-    <Flex gap={2} {...getRootProps()}>
+    <Flex className="radio-selector" gap={2} {...getRootProps()}>
       {options.map((option) => (
         <RadioBox key={option} {...getRadioProps({ value: option })}>
           {option}

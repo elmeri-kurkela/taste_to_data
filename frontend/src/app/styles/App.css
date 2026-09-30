@@ -29,3 +29,16 @@
   max-width: 500px;
   height: 500px;
 }
+
+/*Radio selector*/
+.radio-selector {
+  display: flex;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .radio-selector {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+}

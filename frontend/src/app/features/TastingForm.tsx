@@ -1,12 +1,10 @@
-import "./App.css"
-import { CustomButton } from "./components/CustomButton"
-import { Layout } from "./components/Layout"
-import { CustomSlider } from "./components/Slider"
-import TextField from "./components/TextField"
+import { CustomButton } from "../ui/CustomButton"
+import { CustomSlider } from "../ui/Slider"
+import { TextField } from "../ui/TextField"
 
-function App() {
+export const TastingForm = () => {
   return (
-    <Layout>
+    <>
       <div className="page">
         <h1 className="header">Tasting Form</h1>
         <div className="components">
@@ -15,8 +13,6 @@ function App() {
           <TextField text="Batch ID:" placeholder="1234"></TextField>
         </div>
       </div>
-    </Layout>
+    </>
   )
 }
-
-export default App

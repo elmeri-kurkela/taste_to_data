@@ -1,8 +1,8 @@
 import "./App.css"
-import { DefaultButton } from "./components/button"
+import { CustomButton } from "./components/CustomButton"
 import { Layout } from "./components/Layout"
-import { DefaultSlider } from "./components/slider"
-import TextField from "./components/textField"
+import { CustomSlider } from "./components/Slider"
+import TextField from "./components/TextField"
 
 function App() {
   return (
@@ -10,8 +10,8 @@ function App() {
       <div className="page">
         <h1 className="header">Tasting Form</h1>
         <div className="components">
-          <DefaultButton text="Press Me"></DefaultButton>
-          <DefaultSlider></DefaultSlider>
+          <CustomButton text="Press Me"></CustomButton>
+          <CustomSlider></CustomSlider>
           <TextField text="Batch ID:" placeholder="1234"></TextField>
         </div>
       </div>

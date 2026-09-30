@@ -6,7 +6,7 @@ import {
   SliderTrack,
 } from "@chakra-ui/react"
 
-export const DefaultSlider = () => {
+export const CustomSlider = () => {
   return (
     <Slider width="240px" min={1} max={5} step={1} defaultValue={3}>
       {[1, 2, 3, 4, 5].map((point) => (

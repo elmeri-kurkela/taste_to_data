@@ -1,11 +1,14 @@
-import SpiderChart from "../components/RadarChart";
-import "../styles/App.css";
+import FlavourPieChart from "../components/PieChart"
+import SpiderChart from "../components/RadarChart"
+import "../styles/App.css"
 
 export const ResultsPage = () => {
   return (
     <div className="resultDiv">
       <h1 className="title">Results</h1>
       <SpiderChart />
+      <h2 className="title">Results</h2>
+      <FlavourPieChart />
     </div>
-  );
-};
+  )
+}

@@ -3,6 +3,7 @@ import FlavourPieChart from "../components/PieChart"
 import SpiderChart from "../components/RadarChart"
 import "../styles/App.css"
 
+/* TODO: Make site responsive */
 export const ResultsPage = () => {
   return (
     <div className="resultDiv">

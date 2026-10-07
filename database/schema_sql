@@ -1,0 +1,113 @@
+CREATE TABLE TASTER (
+    taster_id INT PRIMARY KEY,
+    taster_name VARCHAR(100)
+);
+
+
+CREATE TABLE BATCH(
+	batch_id INT PRIMARY KEY,
+	brewing_date DATE
+);
+
+
+CREATE TABLE BEER(
+	beer_id INT PRIMARY KEY,
+	beer_name VARCHAR(100)
+);
+
+
+CREATE TABLE TASTING_SESSION(
+	session_id INT PRIMARY KEY,
+	glass INT,
+	date_record DATE,
+	taster_id INT,
+	batch_id INT,
+	beer_id INT,
+	FOREIGN KEY (taster_id)
+		REFERENCES TASTER(taster_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	FOREIGN KEY (batch_id)
+		REFERENCES BATCH(batch_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE,
+	FOREIGN KEY (beer_id)
+		REFERENCES BEER(beer_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+);
+
+
+CREATE TABLE FLAVOR(
+	session_id INT PRIMARY KEY,
+	maltiness INT,
+	hop_aroma INT,
+	richness INT,
+	fruitiness INT,
+	sweetness INT,
+	bitterness INT,
+	FOREIGN KEY (session_id)
+		REFERENCES TASTING_SESSION(session_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+);
+
+
+CREATE TABLE APPEARANCE(
+	session_id INT PRIMARY KEY,
+	beer_head INT,
+	clarity INT,
+	FOREIGN KEY (session_id)
+		REFERENCES TASTING_SESSION(session_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+);
+
+
+CREATE TABLE OVERALL(
+	session_id INT PRIMARY KEY,
+	overall_tasting INT,
+	FOREIGN KEY (session_id)
+		REFERENCES TASTING_SESSION(session_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+);
+
+
+CREATE TABLE DETAILED_DES(
+	session_id INT PRIMARY KEY,
+	alcoholic_fusel_notes BOOLEAN,
+	solvent_like BOOLEAN,
+	floral BOOLEAN,
+	currant_like BOOLEAN,
+	caramelly BOOLEAN,
+	grassy BOOLEAN,
+	tallow_fatty_acid BOOLEAN,
+	diacetyl BOOLEAN,
+	tart_butyric_acid BOOLEAN,
+	medicinal_phenolic BOOLEAN,
+	sewage_like BOOLEAN,
+	hydrogen_sulfide BOOLEAN,
+	sulfurous BOOLEAN,
+	cooked_vegetables BOOLEAN,
+	oniony BOOLEAN,
+	grainy_notes BOOLEAN,
+	wort BOOLEAN,
+	burnt_toasted BOOLEAN,
+	oxidiced BOOLEAN,
+	citrus BOOLEAN,
+	acetaldehyde BOOLEAN,
+	vanilla BOOLEAN,
+	rough_raw_bitter BOOLEAN,
+	musty BOOLEAN,
+	astringency BOOLEAN,
+	metallic BOOLEAN,
+	light_struck BOOLEAN,
+	sour BOOLEAN,
+	vinegary BOOLEAN,
+	cheesy_isovaleric_acid BOOLEAN,
+	FOREIGN KEY (session_id)
+		REFERENCES TASTING_SESSION(session_id)
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
+);

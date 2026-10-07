@@ -40,6 +40,7 @@ const RadioBox = ({ children, ...props }: RadioBoxProps) => {
         _hover={{
           borderColor: "primary",
         }}
+        backgroundColor="white"
       >
         {children}
       </Box>

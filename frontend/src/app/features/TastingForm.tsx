@@ -3,6 +3,7 @@ import { CustomButton } from "../ui/CustomButton";
 import { useState } from "react";
 import RadioSelector from "../ui/RadioSelector";
 import { TextField } from "../ui/TextField";
+import { CheckboxList } from "../ui/CheckboxList";
 
 //Let me cook T. Jasper
 export const TastingForm = () => {
@@ -41,7 +42,6 @@ export const TastingForm = () => {
       <h1 className="title">Tasting Form</h1>
       <div className="components">
         <p>{date}</p>
-
         <div className="form-container">
           <TextField text="Taster" placeholder='"P1"'></TextField>
           <p>Glass</p>
@@ -51,7 +51,6 @@ export const TastingForm = () => {
             onChange={setGlass}
           />
         </div>
-
         <div className="form-container">
           <p>Clarity</p>
           <RadioSelector
@@ -60,7 +59,6 @@ export const TastingForm = () => {
             onChange={setClarity}
           />
         </div>
-
         <div className="form-container">
           <p>Foam</p>
           <RadioSelector
@@ -69,7 +67,6 @@ export const TastingForm = () => {
             onChange={setFoam}
           />
         </div>
-
         <div className="form-container">
           <p>Maltiness</p>
           <RadioSelector
@@ -78,7 +75,6 @@ export const TastingForm = () => {
             onChange={setMaltiness}
           />
         </div>
-
         <div className="form-container">
           <p>Hop Aroma</p>
           <RadioSelector
@@ -87,12 +83,10 @@ export const TastingForm = () => {
             onChange={setHopAroma}
           />
         </div>
-
         <div className="form-container">
           <p>Body</p>
           <RadioSelector options={values} value={body} onChange={setBody} />
         </div>
-
         <div className="form-container">
           <p>Fruitiness</p>
           <RadioSelector
@@ -101,7 +95,6 @@ export const TastingForm = () => {
             onChange={setFruitiness}
           />
         </div>
-
         <div className="form-container">
           <p>Sweetness</p>
           <RadioSelector
@@ -110,7 +103,6 @@ export const TastingForm = () => {
             onChange={setSweetness}
           />
         </div>
-
         <div className="form-container">
           <p>Bitterness</p>
           <RadioSelector
@@ -119,7 +111,9 @@ export const TastingForm = () => {
             onChange={setBitterness}
           />
         </div>
-
+        <p>Detailed description</p>
+        <CheckboxList />
+        {/* Other, what? -field needed here*/}
         <CustomButton text="cookkasin" onClick={() => console.log(glass)} />
       </div>
     </div>

@@ -111,9 +111,9 @@ export const TastingForm = () => {
             onChange={setBitterness}
           />
         </div>
-        <p>Tarkentava kuvaus</p>
+        <p>Detailed description</p>
         <CheckboxList />
-        // "Other, what" -field needed here !
+        {/* Other, what? -field needed here*/}
         <CustomButton text="cookkasin" onClick={() => console.log(glass)} />
       </div>
     </div>

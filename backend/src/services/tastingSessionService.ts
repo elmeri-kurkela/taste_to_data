@@ -1,0 +1,98 @@
+import { prisma } from "../lib/prisma.js"
+import type { CreateTastingSessionInput } from "../types/tastingSession.js"
+
+export async function saveTastingSession(input: CreateTastingSessionInput) {
+  return prisma.tASTING_SESSION.create({
+    data: {
+      glass: input.glass,
+
+      taster: {
+        connect: {
+          taster_id: input.tasterId,
+        },
+      },
+
+      batch: {
+        connect: {
+          batch_id: input.batchId,
+        },
+      },
+
+      beer: {
+        connect: {
+          beer_id: input.beerId,
+        },
+      },
+
+      appearance: {
+        create: {
+          clarity: input.appearance.clarity,
+          beer_head: input.appearance.beerHead,
+        },
+      },
+
+      flavor: {
+        create: {
+          maltiness: input.flavor.maltiness,
+          hop_aroma: input.flavor.hopAroma,
+          richness: input.flavor.richness,
+          fruitiness: input.flavor.fruitiness,
+          sweetness: input.flavor.sweetness,
+          bitterness: input.flavor.bitterness,
+        },
+      },
+
+      overall: {
+        create: {
+          overall_tasting: input.overall.overallTasting,
+        },
+      },
+
+      detailed_des: {
+        create: {
+          alcoholic_fusel_notes: input.detailedDescription.alcoholicFuselNotes,
+          solvent_like: input.detailedDescription.solventLike,
+          floral: input.detailedDescription.floral,
+          currant_like: input.detailedDescription.currantLike,
+          caramelly: input.detailedDescription.caramelly,
+          grassy: input.detailedDescription.grassy,
+          tallow_fatty_acid: input.detailedDescription.tallowFattyAcid,
+          diacetyl: input.detailedDescription.diacetyl,
+          tart_butyric_acid: input.detailedDescription.tartButyricAcid,
+          medicinal_phenolic: input.detailedDescription.medicinalPhenolic,
+          sewage_like: input.detailedDescription.sewageLike,
+          hydrogen_sulfide: input.detailedDescription.hydrogenSulfide,
+          sulfurous: input.detailedDescription.sulfurous,
+          cooked_vegetables: input.detailedDescription.cookedVegetables,
+          oniony: input.detailedDescription.oniony,
+          grainy_notes: input.detailedDescription.grainyNotes,
+          wort: input.detailedDescription.wort,
+          burnt_toasted: input.detailedDescription.burntToasted,
+          oxidized: input.detailedDescription.oxidized,
+          citrus: input.detailedDescription.citrus,
+          acetaldehyde: input.detailedDescription.acetaldehyde,
+          vanilla: input.detailedDescription.vanilla,
+          rough_raw_bitter: input.detailedDescription.roughRawBitter,
+          musty: input.detailedDescription.musty,
+          astringency: input.detailedDescription.astringency,
+          metallic: input.detailedDescription.metallic,
+          light_struck: input.detailedDescription.lightStruck,
+          sour: input.detailedDescription.sour,
+          vinegary: input.detailedDescription.vinegary,
+          cheesy_isovaleric_acid:
+            input.detailedDescription.cheesyIsovalericAcid,
+        },
+      },
+    },
+
+    include: {
+      taster: true,
+      batch: true,
+      beer: true,
+      appearance: true,
+      flavor: true,
+      overall: true,
+      detailed_des: true,
+    },
+  })
+}

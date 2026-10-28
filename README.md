@@ -1,3 +1,154 @@
+# Taste to Data
+
+## Setup for a New Developer
+
+Follow these steps after cloning the repository.
+
+### Prerequisites
+
+Install the following tools:
+
+- [Node.js](https://nodejs.org/) 20 or newer, including npm
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose
+- Git
+
+Make sure Docker Desktop is running before starting the database.
+
+### Install dependencies
+
+From the repository root (`taste_to_data`), install the frontend dependencies:
+
+```bash
+npm install
+```
+
+Install the backend dependencies:
+
+```bash
+cd backend
+npm install
+cd ..
+```
+
+### Configure the backend
+
+Create `backend/.env` from the example file:
+
+```bash
+cd backend
+cp .env.example .env
+cd ..
+```
+
+On Windows PowerShell, use this equivalent command:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+The default configuration connects to the PostgreSQL container defined in
+`docker-compose.yml`:
+
+```text
+DATABASE_URL="postgresql://postgres:password123@localhost:5433/taste_to_data?schema=public"
+POSTGRES_USER="postgres"
+POSTGRES_PASSWORD="password123"
+POSTGRES_DB="taste_to_data"
+```
+
+Use different values in `backend/.env` if needed, but keep the PostgreSQL
+values in `docker-compose.yml` and `DATABASE_URL` consistent.
+
+### Start PostgreSQL with Docker
+
+From the repository root:
+
+```bash
+docker compose up -d
+```
+
+Confirm that the database container is running:
+
+```bash
+docker compose ps
+```
+
+The database is available at `localhost:5433`. Port `5433` is mapped to
+PostgreSQL's default port `5432` inside the container.
+
+### Generate Prisma Client and apply migrations
+
+From the `backend` directory:
+
+```bash
+cd backend
+npx prisma generate
+npx prisma migrate deploy
+```
+
+Run `npx prisma generate` again after changing the Prisma schema. When creating
+a new migration during development, use:
+
+```bash
+npx prisma migrate dev --name describe_your_change
+```
+
+### Run the application
+
+After starting PostgreSQL and applying the migrations, run both the backend and
+frontend from the repository root with:
+
+```bash
+npm run dev
+```
+
+This starts the backend and frontend together. The backend runs at
+<http://localhost:3000>, and its database health can be checked at
+<http://localhost:3000/api/health>.
+
+Open the URL printed by Vite, normally <http://localhost:5173>.
+
+Press `Ctrl+C` to stop both development servers.
+
+To run only one part of the application, use one of these commands from the
+repository root:
+
+```bash
+npm run dev:frontend
+npm run dev:backend
+```
+
+The backend-only command requires PostgreSQL to be running and uses the
+configuration in `backend/.env`.
+
+### Useful checks
+
+Run the frontend type-check/build and lint checks from the repository root:
+
+```bash
+npm run build
+npm run lint
+```
+
+Stop the PostgreSQL container when you are finished:
+
+```bash
+docker compose down
+```
+
+The database data is stored in the `postgres_data` Docker volume and is
+preserved when the container is stopped. To remove the container and its local
+database data as well, run:
+
+```bash
+docker compose down -v
+```
+
+## Project Overview
+
+The frontend is a React + TypeScript application built with Vite. The backend
+is an Express API that uses Prisma to access PostgreSQL.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -7,6 +7,12 @@ const router = Router()
 router.post("/", async (req, res) => {
   try {
     const input = req.body as CreateTastingSessionInput
+    if (!input.tasterName?.trim()) {
+      res.status(400).json({
+        message: "tasterName is required",
+      })
+      return
+    }
 
     const tastingSession = await saveTastingSession(input)
 

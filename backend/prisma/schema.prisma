@@ -56,17 +56,19 @@ model BEER {
 // =========================================
 
 model TASTING_SESSION {
-  session_id  Int      @id @default(autoincrement())
-  glass       Int?
-  date_record DateTime @default(now()) @db.Date
+  session_id   Int      @id @default(autoincrement())
+  session_code String   @db.VarChar(8)
+  taster_name  String   @db.VarChar(100)
+  glass        String?  @db.VarChar(1)
+  date_record  DateTime @default(now()) @db.Date
 
   taster_id Int
-  batch_id  Int
-  beer_id   Int
+  batch_id  Int?
+  beer_id   Int?
 
   taster TASTER @relation(fields: [taster_id], references: [taster_id], onDelete: Restrict, onUpdate: Cascade)
-  batch  BATCH  @relation(fields: [batch_id], references: [batch_id], onDelete: Restrict, onUpdate: Cascade)
-  beer   BEER   @relation(fields: [beer_id], references: [beer_id], onDelete: Restrict, onUpdate: Cascade)
+  batch  BATCH? @relation(fields: [batch_id], references: [batch_id], onDelete: Restrict, onUpdate: Cascade)
+  beer   BEER?  @relation(fields: [beer_id], references: [beer_id], onDelete: Restrict, onUpdate: Cascade)
 
   flavor       FLAVOR?
   appearance   APPEARANCE?
@@ -76,6 +78,7 @@ model TASTING_SESSION {
   @@index([taster_id])
   @@index([batch_id])
   @@index([beer_id])
+  @@index([session_code])
   @@map("tasting_session")
 }
 

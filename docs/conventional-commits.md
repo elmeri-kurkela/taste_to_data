@@ -35,19 +35,19 @@ The subject line should:
 
 Use the type that best describes the primary purpose of the commit:
 
-| Type | Use for |
-| --- | --- |
-| `feat` | Adding a new user-facing feature |
-| `fix` | Fixing a bug or incorrect behavior |
-| `docs` | Changing documentation only |
-| `refactor` | Restructuring code without changing its behavior |
-| `perf` | Improving performance without changing functionality |
-| `test` | Adding or changing tests |
-| `build` | Changing the build system, dependencies, or package configuration |
-| `ci` | Changing continuous integration or deployment configuration |
-| `chore` | Maintenance work that does not change application behavior |
-| `style` | Formatting or other non-functional style changes |
-| `revert` | Reverting a previous commit |
+| Type       | Use for                                                           |
+| ---------- | ----------------------------------------------------------------- |
+| `feat`     | Adding a new user-facing feature                                  |
+| `fix`      | Fixing a bug or incorrect behavior                                |
+| `docs`     | Changing documentation only                                       |
+| `refactor` | Restructuring code without changing its behavior                  |
+| `perf`     | Improving performance without changing functionality              |
+| `test`     | Adding or changing tests                                          |
+| `build`    | Changing the build system, dependencies, or package configuration |
+| `ci`       | Changing continuous integration or deployment configuration       |
+| `chore`    | Maintenance work that does not change application behavior        |
+| `style`    | Formatting or other non-functional style changes                  |
+| `revert`   | Reverting a previous commit                                       |
 
 Use `fix` for a bug fix, not `bugfix`. The standard type for this project is
 `fix`.
@@ -152,4 +152,3 @@ Check that:
 4. The description is imperative, lowercase, concise, and has no period.
 5. Breaking changes are marked with `!` and explained in a footer when needed.
 6. Tests, linting, or build checks relevant to the change have been run.
-

@@ -6,6 +6,7 @@ const router = Router()
 
 router.post("/", async (req, res) => {
   try {
+    // Validate and sanitize at the API boundary because clients cannot be trusted.
     const validation = sanitizeAndValidateTastingSession(req.body)
     if (!validation.success) {
       res.status(400).json({ message: validation.message })

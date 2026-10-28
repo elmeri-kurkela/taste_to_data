@@ -2,6 +2,7 @@ import { prisma } from "../lib/prisma.js"
 import type { CreateTastingSessionInput } from "../types/tastingSession.js"
 
 function getSessionCode(date: Date): string {
+  // The date code groups all tasting submissions made on the same calendar day.
   const day = String(date.getDate()).padStart(2, "0")
   const month = String(date.getMonth() + 1).padStart(2, "0")
   const year = date.getFullYear()
@@ -10,6 +11,8 @@ function getSessionCode(date: Date): string {
 }
 
 export async function saveTastingSession(input: CreateTastingSessionInput) {
+  // Keep the normalized taster table relation while allowing the submitted
+  // name to be preserved directly on each session.
   const existingTaster = await prisma.tASTER.findFirst({
     where: { taster_name: input.tasterName },
   })
@@ -31,6 +34,7 @@ export async function saveTastingSession(input: CreateTastingSessionInput) {
         },
       },
 
+      // Beer and batch are assigned by an administrator after tasting.
       ...(input.batchId === undefined
         ? {}
         : { batch: { connect: { batch_id: input.batchId } } }),

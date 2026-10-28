@@ -14,6 +14,7 @@ export const CheckboxList = ({ onChange }: CheckboxListProps) => {
     initialCheckboxValues,
   )
 
+  // Lift the complete checkbox object to TastingForm for API submission.
   useEffect(() => {
     onChange?.(isChecked)
   }, [isChecked, onChange])

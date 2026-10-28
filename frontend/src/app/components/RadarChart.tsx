@@ -8,6 +8,7 @@ import {
 } from "recharts";
 
 const SpiderChart = () => {
+  // Placeholder values until the selected tasting session is fetched.
   const data = [
     { category: "Sweetness", value: 8 },
     { category: "Acidity", value: 5 },

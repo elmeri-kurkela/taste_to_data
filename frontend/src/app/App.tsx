@@ -4,6 +4,7 @@ import { ResultsPage } from "./pages/Results"
 import "./styles/App.css"
 
 function App() {
+  // Results is currently selected by path until route handling is introduced.
   const isResultsPage = window.location.pathname === "/results"
 
   return <Layout>{isResultsPage ? <ResultsPage /> : <TastingForm />}</Layout>

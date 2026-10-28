@@ -61,6 +61,8 @@ values in `docker-compose.yml` and `DATABASE_URL` consistent.
 
 ### Start PostgreSQL with Docker
 
+NOTE: You have to have WSL installed to run docker on windows: https://learn.microsoft.com/fi-fi/windows/wsl/about
+
 From the repository root:
 
 ```bash
@@ -213,15 +215,15 @@ export default defineConfig([
       // other options...
     },
   },
-]);
+])
 ```
 
 You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+import reactX from "eslint-plugin-react-x"
+import reactDom from "eslint-plugin-react-dom"
 
 export default defineConfig([
   globalIgnores(["dist"]),
@@ -242,5 +244,5 @@ export default defineConfig([
       // other options...
     },
   },
-]);
+])
 ```

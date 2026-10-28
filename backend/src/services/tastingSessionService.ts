@@ -1,28 +1,42 @@
 import { prisma } from "../lib/prisma.js"
 import type { CreateTastingSessionInput } from "../types/tastingSession.js"
 
+function getSessionCode(date: Date): string {
+  const day = String(date.getDate()).padStart(2, "0")
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const year = date.getFullYear()
+
+  return `${day}${month}${year}`
+}
+
 export async function saveTastingSession(input: CreateTastingSessionInput) {
+  const existingTaster = await prisma.tASTER.findFirst({
+    where: { taster_name: input.tasterName },
+  })
+  const taster =
+    existingTaster ??
+    (await prisma.tASTER.create({
+      data: { taster_name: input.tasterName },
+    }))
+
   return prisma.tASTING_SESSION.create({
     data: {
+      session_code: getSessionCode(new Date()),
+      taster_name: input.tasterName,
       glass: input.glass,
 
       taster: {
         connect: {
-          taster_id: input.tasterId,
+          taster_id: taster.taster_id,
         },
       },
 
-      batch: {
-        connect: {
-          batch_id: input.batchId,
-        },
-      },
-
-      beer: {
-        connect: {
-          beer_id: input.beerId,
-        },
-      },
+      ...(input.batchId === undefined
+        ? {}
+        : { batch: { connect: { batch_id: input.batchId } } }),
+      ...(input.beerId === undefined
+        ? {}
+        : { beer: { connect: { beer_id: input.beerId } } }),
 
       appearance: {
         create: {
@@ -42,11 +56,15 @@ export async function saveTastingSession(input: CreateTastingSessionInput) {
         },
       },
 
-      overall: {
-        create: {
-          overall_tasting: input.overall.overallTasting,
-        },
-      },
+      ...(input.overall === undefined
+        ? {}
+        : {
+            overall: {
+              create: {
+                overall_tasting: input.overall.overallTasting,
+              },
+            },
+          }),
 
       detailed_des: {
         create: {

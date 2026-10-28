@@ -10,6 +10,7 @@ import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues"
 export const TastingForm = () => {
   const date = new Date().toLocaleDateString("fi-FI")
 
+  const [tasterName, setTasterName] = useState("")
   const appearanceValues = ["1", "2", "3", "4", "5"]
   const [clarity, setClarity] = useState("1")
   const [foam, setFoam] = useState("1")
@@ -39,6 +40,50 @@ export const TastingForm = () => {
   const [bitterness, setBitterness] = useState("1")
   const [detailedDescription, setDetailedDescription] =
     useState<CheckboxValues>(initialCheckboxValues)
+  const [submitMessage, setSubmitMessage] = useState("")
+
+  const submitTasting = async () => {
+    if (!tasterName.trim()) {
+      setSubmitMessage("Enter your taster ID before submitting.")
+      return
+    }
+
+    try {
+      const response = await fetch("/api/tasting-sessions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          tasterName: tasterName.trim(),
+          glass,
+          appearance: {
+            clarity: Number(clarity),
+            beerHead: Number(foam),
+          },
+          flavor: {
+            maltiness: Number(maltiness),
+            hopAroma: Number(hopAroma),
+            richness: Number(body),
+            fruitiness: Number(fruitiness),
+            sweetness: Number(sweetness),
+            bitterness: Number(bitterness),
+          },
+          detailedDescription,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error("The tasting session could not be saved.")
+      }
+
+      const savedSession: { session_code: string } = await response.json()
+      setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`)
+    } catch (error) {
+      console.error(error)
+      setSubmitMessage("Could not save the tasting session. Please try again.")
+    }
+  }
 
   return (
     <div className="page">
@@ -46,7 +91,12 @@ export const TastingForm = () => {
       <div className="components">
         <p>{date}</p>
         <div className="form-container">
-          <TextField text="Taster" placeholder='"P1"'></TextField>
+          <TextField
+            text="Taster ID"
+            placeholder="Enter your taster ID"
+            value={tasterName}
+            onChange={setTasterName}
+          />
           <p>Glass</p>
           <RadioSelector
             options={glassValues}
@@ -117,10 +167,8 @@ export const TastingForm = () => {
         <p>Detailed description</p>
         <CheckboxList onChange={setDetailedDescription} />
         {/* Other, what? -field needed here*/}
-        <CustomButton
-          text="cookkasin"
-          onClick={() => console.log({ glass, detailedDescription })}
-        />
+        <CustomButton text="Submit" onClick={() => void submitTasting()} />
+        {submitMessage && <p role="status">{submitMessage}</p>}
       </div>
     </div>
   )

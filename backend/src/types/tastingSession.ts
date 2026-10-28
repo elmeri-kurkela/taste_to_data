@@ -1,8 +1,8 @@
 export type CreateTastingSessionInput = {
-  tasterId: number
-  batchId: number
-  beerId: number
-  glass: number
+  tasterName: string
+  batchId?: number
+  beerId?: number
+  glass: string
 
   appearance: {
     clarity: number
@@ -18,7 +18,7 @@ export type CreateTastingSessionInput = {
     bitterness: number
   }
 
-  overall: {
+  overall?: {
     overallTasting: number
   }
 

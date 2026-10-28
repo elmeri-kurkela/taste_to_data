@@ -74,14 +74,21 @@ export const TastingForm = () => {
       })
 
       if (!response.ok) {
-        throw new Error("The tasting session could not be saved.")
+        const errorBody: { message?: string } = await response.json()
+        throw new Error(
+          errorBody.message ?? "The tasting session could not be saved.",
+        )
       }
 
       const savedSession: { session_code: string } = await response.json()
       setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`)
     } catch (error) {
       console.error(error)
-      setSubmitMessage("Could not save the tasting session. Please try again.")
+      setSubmitMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not save the tasting session. Please try again.",
+      )
     }
   }
 

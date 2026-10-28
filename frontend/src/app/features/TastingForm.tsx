@@ -3,7 +3,13 @@ import { CustomButton } from "../ui/CustomButton";
 import { useState } from "react";
 import RadioSelector from "../ui/RadioSelector";
 import { TextField } from "../ui/TextField";
-import { CheckboxList } from "../ui/CheckboxList";
+import {
+  CheckboxList,
+} from "../ui/CheckboxList";
+import {
+  initialCheckboxValues,
+  type CheckboxValues,
+} from "../ui/checkboxValues";
 
 //Let me cook T. Jasper
 export const TastingForm = () => {
@@ -36,6 +42,8 @@ export const TastingForm = () => {
   const [fruitiness, setFruitiness] = useState("1");
   const [sweetness, setSweetness] = useState("1");
   const [bitterness, setBitterness] = useState("1");
+  const [detailedDescription, setDetailedDescription] =
+    useState<CheckboxValues>(initialCheckboxValues);
 
   return (
     <div className="page">
@@ -112,9 +120,12 @@ export const TastingForm = () => {
           />
         </div>
         <p>Detailed description</p>
-        <CheckboxList />
+        <CheckboxList onChange={setDetailedDescription} />
         {/* Other, what? -field needed here*/}
-        <CustomButton text="cookkasin" onClick={() => console.log(glass)} />
+        <CustomButton
+          text="cookkasin"
+          onClick={() => console.log({ glass, detailedDescription })}
+        />
       </div>
     </div>
   );

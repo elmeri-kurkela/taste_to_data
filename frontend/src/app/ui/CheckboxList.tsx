@@ -1,39 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckboxComponent } from "../ui/Checkbox";
+import {
+  initialCheckboxValues,
+  type CheckboxValues,
+} from "./checkboxValues";
 
-export const CheckboxList = () => {
-  const [isChecked, setIsChecked] = useState({
-    alcoholic: false,
-    solventLike: false,
-    floral: false,
-    currantLike: false,
-    caramelly: false,
-    grassy: false,
-    tallowFattyAcid: false,
-    diacetyl: false,
-    tartButyricAcid: false,
-    medicinalPhenolic: false,
-    sewageLike: false,
-    hydrogenSulfide: false,
-    sulfurous: false,
-    cookedVeg: false,
-    oniony: false,
-    grainyNotes: false,
-    wort: false,
-    burntToasted: false,
-    oxidized: false,
-    citrus: false,
-    acetaldehyde: false,
-    vanilla: false,
-    roughRawBitter: false,
-    musty: false,
-    astringency: false,
-    metallic: false,
-    lightStruck: false,
-    sour: false,
-    vinegary: false,
-    cheesyIsovalericAcid: false,
-  });
+type CheckboxListProps = {
+  onChange?: (values: CheckboxValues) => void;
+};
+
+export const CheckboxList = ({ onChange }: CheckboxListProps) => {
+  const [isChecked, setIsChecked] =
+    useState<CheckboxValues>(initialCheckboxValues);
+
+  useEffect(() => {
+    onChange?.(isChecked);
+  }, [isChecked, onChange]);
 
   return (
     <div>

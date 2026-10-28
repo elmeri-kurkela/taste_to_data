@@ -1,23 +1,18 @@
-import "../styles/App.css";
-import { CustomButton } from "../ui/CustomButton";
-import { useState } from "react";
-import RadioSelector from "../ui/RadioSelector";
-import { TextField } from "../ui/TextField";
-import {
-  CheckboxList,
-} from "../ui/CheckboxList";
-import {
-  initialCheckboxValues,
-  type CheckboxValues,
-} from "../ui/checkboxValues";
+import { useState } from "react"
+import { CustomButton } from "../../ui/CustomButton"
+import RadioSelector from "../../ui/RadioSelector"
+import { TextField } from "../../ui/TextField"
+import "../../styles/App.css";
+import { CheckboxList } from "./CheckboxList"
+import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues"
 
 //Let me cook T. Jasper
 export const TastingForm = () => {
-  const date = new Date().toLocaleDateString("fi-FI");
+  const date = new Date().toLocaleDateString("fi-FI")
 
-  const appearanceValues = ["1", "2", "3", "4", "5"];
-  const [clarity, setClarity] = useState("1");
-  const [foam, setFoam] = useState("1");
+  const appearanceValues = ["1", "2", "3", "4", "5"]
+  const [clarity, setClarity] = useState("1")
+  const [foam, setFoam] = useState("1")
 
   const glassValues = [
     "A",
@@ -32,18 +27,18 @@ export const TastingForm = () => {
     "J",
     "K",
     "L",
-  ];
-  const [glass, setGlass] = useState("A");
+  ]
+  const [glass, setGlass] = useState("A")
 
-  const values = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
-  const [maltiness, setMaltiness] = useState("1");
-  const [hopAroma, setHopAroma] = useState("1");
-  const [body, setBody] = useState("1");
-  const [fruitiness, setFruitiness] = useState("1");
-  const [sweetness, setSweetness] = useState("1");
-  const [bitterness, setBitterness] = useState("1");
+  const values = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  const [maltiness, setMaltiness] = useState("1")
+  const [hopAroma, setHopAroma] = useState("1")
+  const [body, setBody] = useState("1")
+  const [fruitiness, setFruitiness] = useState("1")
+  const [sweetness, setSweetness] = useState("1")
+  const [bitterness, setBitterness] = useState("1")
   const [detailedDescription, setDetailedDescription] =
-    useState<CheckboxValues>(initialCheckboxValues);
+    useState<CheckboxValues>(initialCheckboxValues)
 
   return (
     <div className="page">
@@ -128,5 +123,5 @@ export const TastingForm = () => {
         />
       </div>
     </div>
-  );
-};
+  )
+}

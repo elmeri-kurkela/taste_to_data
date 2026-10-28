@@ -1,21 +1,22 @@
-import { useEffect, useState } from "react";
-import { CheckboxComponent } from "../ui/Checkbox";
+import { useEffect, useState } from "react"
+import { CheckboxComponent } from "../../ui/Checkbox"
 import {
   initialCheckboxValues,
   type CheckboxValues,
-} from "./checkboxValues";
+} from "./checkboxValues"
 
 type CheckboxListProps = {
-  onChange?: (values: CheckboxValues) => void;
-};
+  onChange?: (values: CheckboxValues) => void
+}
 
 export const CheckboxList = ({ onChange }: CheckboxListProps) => {
-  const [isChecked, setIsChecked] =
-    useState<CheckboxValues>(initialCheckboxValues);
+  const [isChecked, setIsChecked] = useState<CheckboxValues>(
+    initialCheckboxValues,
+  )
 
   useEffect(() => {
-    onChange?.(isChecked);
-  }, [isChecked, onChange]);
+    onChange?.(isChecked)
+  }, [isChecked, onChange])
 
   return (
     <div>
@@ -230,5 +231,5 @@ export const CheckboxList = ({ onChange }: CheckboxListProps) => {
         }
       ></CheckboxComponent>
     </div>
-  );
-};
+  )
+}

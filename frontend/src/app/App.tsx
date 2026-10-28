@@ -1,5 +1,5 @@
 import { Layout } from "./components/layout/Layout"
-import { TastingForm } from "./features/TastingForm"
+import { TastingForm } from "./features/tasting/TastingForm"
 import { ResultsPage } from "./pages/Results"
 import "./styles/App.css"
 

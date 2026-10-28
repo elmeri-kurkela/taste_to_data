@@ -1,43 +1,154 @@
-## Summary
+# Conventional Commits
 
-The Conventional Commits specification is a lightweight convention on top of commit messages. It provides an easy set of rules for creating an explicit commit history; which makes it easier to write automated tools on top of. This convention dovetails with SemVer, by describing the features, fixes, and breaking changes made in commit messages.
+This project uses [Conventional Commits](https://www.conventionalcommits.org/)
+to keep commit history consistent and easy to understand. A conventional
+commit describes the purpose of a change in a predictable format and can be
+used by automated release and changelog tools.
 
-The commit message should be structured as follows:
+## Commit format
 
-<type>[optional scope]: <description>
+Use the following structure:
+
+```text
+<type>[optional scope][!]: <description>
 
 [optional body]
 
 [optional footer(s)]
-The commit contains the following structural elements, to communicate intent to the consumers of your library:
+```
+
+For example:
+
+```text
+feat(frontend): add tasting session results chart
+```
+
+The subject line should:
+
+- Be written in the imperative mood: `add`, `fix`, or `update`, not `added`,
+  `fixed`, or `updates`
+- Start with a lowercase letter
+- Not end with a period
+- Be concise and describe the result of the change
 
 ## Commit types
 
-fix: a commit of the type fix patches a bug in your codebase (this correlates with PATCH in Semantic Versioning).
-bugfix: an alternative to fix for a commit that patches a bug in your codebase.
-feat: a commit of the type feat introduces a new feature to the codebase (this correlates with MINOR in Semantic Versioning).
-build: a commit that changes the build system or external dependencies.
-chore: a commit for maintenance tasks that do not change application behavior.
-docs: a commit that changes documentation only.
-style: a commit that changes formatting or other non-functional style details.
-refactor: a commit that changes code structure without changing API behavior.
-perf: a commit that improves performance.
-test: a commit that adds or updates tests.
-misc: a commit for miscellaneous changes that do not fit another type.
-BREAKING CHANGE: a commit that has a footer BREAKING CHANGE:, or appends a ! after the type/scope, introduces a breaking API change (correlating with MAJOR in Semantic Versioning). A BREAKING CHANGE can be part of commits of any type.
+Use the type that best describes the primary purpose of the commit:
 
-Types other than fix: and feat: are allowed. The types above are common examples, and teams may define additional types that fit their workflow.
-footers other than BREAKING CHANGE: <description> may be provided and follow a convention similar to git trailer format.
-Additional types are not mandated by the Conventional Commits specification, and have no implicit effect in Semantic Versioning (unless they include a BREAKING CHANGE). A scope may be provided to a commit’s type, to provide additional contextual information and is contained within parenthesis, e.g., feat(parser): add ability to parse arrays.
+| Type       | Use for                                                           |
+| ---------- | ----------------------------------------------------------------- |
+| `feat`     | Adding a new user-facing feature                                  |
+| `fix`      | Fixing a bug or incorrect behavior                                |
+| `docs`     | Changing documentation only                                       |
+| `refactor` | Restructuring code without changing its behavior                  |
+| `perf`     | Improving performance without changing functionality              |
+| `test`     | Adding or changing tests                                          |
+| `build`    | Changing the build system, dependencies, or package configuration |
+| `ci`       | Changing continuous integration or deployment configuration       |
+| `chore`    | Maintenance work that does not change application behavior        |
+| `style`    | Formatting or other non-functional style changes                  |
+| `revert`   | Reverting a previous commit                                       |
 
-Examples
-Commit message with description and breaking change footer
-feat: allow provided config object to extend other configs
+Use `fix` for a bug fix, not `bugfix`. The standard type for this project is
+`fix`.
 
-BREAKING CHANGE: `extends` key in config file is now used for extending other config files
-Commit message with ! to draw attention to breaking change
-feat!: send an email to the customer when a product is shipped
-Commit message with scope and ! to draw attention to breaking change
-feat(api)!: send an email to the customer when a product is shipped
-Commit message with both ! and BREAKING CHANGE footer
-feat!: drop support for Node 6
+## Scopes
+
+A scope is optional and identifies the part of the project affected by the
+commit. Useful scopes include:
+
+- `frontend` - React and Vite application changes
+- `backend` - Express API changes
+- `database` - PostgreSQL, Prisma schema, or migrations
+- `api` - API routes, request formats, or response formats
+- `ui` - Shared UI components or styling
+- `docs` - Documentation changes
+- `deps` - Dependency updates
+
+Use the most specific scope that communicates the change. Omit the scope when a
+change affects the whole project or does not have a meaningful scope.
+
+## Breaking changes
+
+A breaking change removes or changes behavior that existing users, clients, or
+developers may rely on. Mark it with `!` after the type or scope:
+
+```text
+feat(api)!: change the tasting session response format
+```
+
+Explain the required migration in a `BREAKING CHANGE` footer when more detail
+is needed:
+
+```text
+feat(database)!: rename the tasting session identifier
+
+BREAKING CHANGE: clients must use `session_id` instead of `id` in tasting
+session requests and responses.
+```
+
+The `!` and `BREAKING CHANGE` footer can be used together. A breaking change
+always has a major-version effect under Semantic Versioning, regardless of the
+commit type.
+
+## Body and footers
+
+Add a body when the subject does not fully explain the change. Separate it from
+the subject with one blank line. Use the body to explain what changed and why,
+not to repeat the implementation line by line.
+
+```text
+fix(backend): reject tasting sessions without a taster
+
+The database relation requires a taster, but the API previously allowed the
+request to reach Prisma without validating the required field.
+```
+
+Use footers for issue references, breaking-change notes, or other relevant
+metadata. Keep each footer on its own line after a blank line:
+
+```text
+fix(frontend): prevent empty tasting form submission
+
+Refs: #42
+```
+
+## Examples
+
+```text
+feat(frontend): add flavor rating sliders
+fix(backend): return a clear error for invalid session data
+feat(api): add tasting session health check
+refactor(database): simplify Prisma client setup
+build(deps): update Prisma dependencies
+docs: document local Docker setup
+test(backend): add tasting session route tests
+style(ui): align form control spacing
+chore: remove unused generated assets
+```
+
+## Good and bad examples
+
+```text
+# Good
+feat(frontend): add beer selection to tasting form
+fix(database): apply missing tasting session migration
+docs: explain how to run both development servers
+
+# Avoid
+Update stuff
+changes
+fixed bug
+feat: Added a new feature.
+```
+
+## Before committing
+
+Check that:
+
+1. The commit contains one logical change.
+2. The type accurately describes the change.
+3. The scope is useful and matches the affected area.
+4. The description is imperative, lowercase, concise, and has no period.
+5. Breaking changes are marked with `!` and explained in a footer when needed.
+6. Tests, linting, or build checks relevant to the change have been run.

@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =========================================
+// TASTER
+// =========================================
+
+model TASTER {
+  taster_id   Int    @id @default(autoincrement())
+  taster_name String @db.VarChar(100)
+
+  tasting_sessions TASTING_SESSION[]
+
+  @@map("taster")
+}
+
+// =========================================
+// BATCH
+// =========================================
+
+model BATCH {
+  batch_id     Int       @id @default(autoincrement())
+  brewing_date DateTime? @db.Date
+
+  tasting_sessions TASTING_SESSION[]
+
+  @@map("batch")
+}
+
+// =========================================
+// BEER
+// =========================================
+
+model BEER {
+  beer_id   Int    @id @default(autoincrement())
+  beer_name String @db.VarChar(100)
+
+  tasting_sessions TASTING_SESSION[]
+
+  @@map("beer")
+}
+
+// =========================================
+// TASTING SESSION
+// =========================================
+
+model TASTING_SESSION {
+  session_id  Int      @id @default(autoincrement())
+  glass       Int?
+  date_record DateTime @default(now()) @db.Date
+
+  taster_id Int
+  batch_id  Int
+  beer_id   Int
+
+  taster TASTER @relation(fields: [taster_id], references: [taster_id], onDelete: Restrict, onUpdate: Cascade)
+  batch  BATCH  @relation(fields: [batch_id], references: [batch_id], onDelete: Restrict, onUpdate: Cascade)
+  beer   BEER   @relation(fields: [beer_id], references: [beer_id], onDelete: Restrict, onUpdate: Cascade)
+
+  flavor       FLAVOR?
+  appearance   APPEARANCE?
+  overall      OVERALL?
+  detailed_des DETAILED_DES?
+
+  @@index([taster_id])
+  @@index([batch_id])
+  @@index([beer_id])
+  @@map("tasting_session")
+}
+
+// =========================================
+// FLAVOR
+// =========================================
+
+model FLAVOR {
+  session_id Int @id
+
+  maltiness  Int
+  hop_aroma  Int
+  richness   Int
+  fruitiness Int
+  sweetness  Int
+  bitterness Int
+
+  tasting_session TASTING_SESSION @relation(fields: [session_id], references: [session_id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("flavor")
+}
+
+// =========================================
+// APPEARANCE
+// =========================================
+
+model APPEARANCE {
+  session_id Int @id
+
+  beer_head Int
+  clarity   Int
+
+  tasting_session TASTING_SESSION @relation(fields: [session_id], references: [session_id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("appearance")
+}
+
+// =========================================
+// OVERALL
+// =========================================
+
+model OVERALL {
+  session_id Int @id
+
+  overall_tasting Int
+
+  tasting_session TASTING_SESSION @relation(fields: [session_id], references: [session_id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("overall")
+}
+
+// =========================================
+// DETAILED DESCRIPTION
+// =========================================
+
+model DETAILED_DES {
+  session_id Int @id
+
+  alcoholic_fusel_notes  Boolean?
+  solvent_like           Boolean?
+  floral                 Boolean?
+  currant_like           Boolean?
+  caramelly              Boolean?
+  grassy                 Boolean?
+  tallow_fatty_acid      Boolean?
+  diacetyl               Boolean?
+  tart_butyric_acid      Boolean?
+  medicinal_phenolic     Boolean?
+  sewage_like            Boolean?
+  hydrogen_sulfide       Boolean?
+  sulfurous              Boolean?
+  cooked_vegetables      Boolean?
+  oniony                 Boolean?
+  grainy_notes           Boolean?
+  wort                   Boolean?
+  burnt_toasted          Boolean?
+  oxidized               Boolean?
+  citrus                 Boolean?
+  acetaldehyde           Boolean?
+  vanilla                Boolean?
+  rough_raw_bitter       Boolean?
+  musty                  Boolean?
+  astringency            Boolean?
+  metallic               Boolean?
+  light_struck           Boolean?
+  sour                   Boolean?
+  vinegary               Boolean?
+  cheesy_isovaleric_acid Boolean?
+
+  tasting_session TASTING_SESSION @relation(fields: [session_id], references: [session_id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("detailed_des")
+}

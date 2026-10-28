@@ -1,5 +1,5 @@
 export type CheckboxValues = {
-  alcoholic: boolean;
+  alcoholicFuselNotes: boolean;
   solventLike: boolean;
   floral: boolean;
   currantLike: boolean;
@@ -12,7 +12,7 @@ export type CheckboxValues = {
   sewageLike: boolean;
   hydrogenSulfide: boolean;
   sulfurous: boolean;
-  cookedVeg: boolean;
+  cookedVegetables: boolean;
   oniony: boolean;
   grainyNotes: boolean;
   wort: boolean;
@@ -32,7 +32,7 @@ export type CheckboxValues = {
 };
 
 export const initialCheckboxValues: CheckboxValues = {
-  alcoholic: false,
+  alcoholicFuselNotes: false,
   solventLike: false,
   floral: false,
   currantLike: false,
@@ -45,7 +45,7 @@ export const initialCheckboxValues: CheckboxValues = {
   sewageLike: false,
   hydrogenSulfide: false,
   sulfurous: false,
-  cookedVeg: false,
+  cookedVegetables: false,
   oniony: false,
   grainyNotes: false,
   wort: false,

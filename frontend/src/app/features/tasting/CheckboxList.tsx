@@ -22,9 +22,9 @@ export const CheckboxList = ({ onChange }: CheckboxListProps) => {
     <div>
       <CheckboxComponent
         text="Alcoholic, fusel notes"
-        isChecked={isChecked.alcoholic}
+        isChecked={isChecked.alcoholicFuselNotes}
         onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, alcoholic: checked }))
+          setIsChecked((prev) => ({ ...prev, alcoholicFuselNotes: checked }))
         }
       ></CheckboxComponent>
       <CheckboxComponent
@@ -113,9 +113,9 @@ export const CheckboxList = ({ onChange }: CheckboxListProps) => {
       ></CheckboxComponent>
       <CheckboxComponent
         text="Cooked vegetables, DMS"
-        isChecked={isChecked.cookedVeg}
+        isChecked={isChecked.cookedVegetables}
         onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, cookedVeg: checked }))
+          setIsChecked((prev) => ({ ...prev, cookedVegetables: checked }))
         }
       ></CheckboxComponent>
       <CheckboxComponent

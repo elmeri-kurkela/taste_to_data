@@ -15,6 +15,7 @@ export const TextField = ({
   value,
   onChange,
 }: TextFieldProps) => {
+  // Optional callback keeps this reusable for controlled and display-only fields.
   return (
     <FormControl>
       <FormLabel>{text}</FormLabel>

@@ -9,6 +9,7 @@ import {
 } from "recharts"
 
 const data = [
+  // Temporary chart data until results are loaded from the API.
   { label: "Taster 1", x: 42, y: 28 },
   { label: "Taster 2", x: 35, y: 46 },
   { label: "Taster 3", x: 58, y: 39 },

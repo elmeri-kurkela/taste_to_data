@@ -1,20 +1,18 @@
 import { Router } from "express"
 import { saveTastingSession } from "../services/tastingSessionService.js"
-import type { CreateTastingSessionInput } from "../types/tastingSession.js"
+import { sanitizeAndValidateTastingSession } from "../validation/tastingSessionValidation.js"
 
 const router = Router()
 
 router.post("/", async (req, res) => {
   try {
-    const input = req.body as CreateTastingSessionInput
-    if (!input.tasterName?.trim()) {
-      res.status(400).json({
-        message: "tasterName is required",
-      })
+    const validation = sanitizeAndValidateTastingSession(req.body)
+    if (!validation.success) {
+      res.status(400).json({ message: validation.message })
       return
     }
 
-    const tastingSession = await saveTastingSession(input)
+    const tastingSession = await saveTastingSession(validation.data)
 
     res.status(201).json(tastingSession)
   } catch (error) {

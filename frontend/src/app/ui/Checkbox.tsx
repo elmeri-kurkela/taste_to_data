@@ -11,6 +11,7 @@ export const CheckboxComponent = ({
   isChecked,
   onChange,
 }: CheckboxProps) => {
+  // Chakra exposes the native boolean through the change event.
   return (
     <Checkbox
       isChecked={isChecked}

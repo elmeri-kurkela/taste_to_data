@@ -49,6 +49,7 @@ const RadioBox = ({ children, ...props }: RadioBoxProps) => {
 };
 
 function RadioSelector({ options, value, onChange }: RadioSelectorProps) {
+  // The parent owns the selected value so it can include it in the submission.
   const { getRootProps, getRadioProps } = useRadioGroup({
     value,
     onChange,

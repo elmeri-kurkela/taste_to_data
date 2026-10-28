@@ -1,6 +1,7 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts"
 
 const data = [
+  // Temporary chart data; these values will eventually come from tasting results.
   { name: "Citrus", value: 5, color: "#F5E40B" },
   { name: "Hapan", value: 15, color: "#f2ba40" },
   { name: "Kukkamainen", value: 25, color: "#a964ee" },

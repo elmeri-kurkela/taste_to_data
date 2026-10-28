@@ -43,12 +43,14 @@ export const TastingForm = () => {
   const [submitMessage, setSubmitMessage] = useState("")
 
   const submitTasting = async () => {
+    // The browser check improves feedback, but the backend validates again.
     if (!tasterName.trim()) {
       setSubmitMessage("Enter your taster ID before submitting.")
       return
     }
 
     try {
+      // Vite proxies this relative API path to the backend in development.
       const response = await fetch("/api/tasting-sessions", {
         method: "POST",
         headers: {
@@ -61,6 +63,7 @@ export const TastingForm = () => {
             clarity: Number(clarity),
             beerHead: Number(foam),
           },
+          // Radio controls keep strings for display; the API expects numbers.
           flavor: {
             maltiness: Number(maltiness),
             hopAroma: Number(hopAroma),

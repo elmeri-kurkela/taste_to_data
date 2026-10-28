@@ -1,0 +1,65 @@
+export type CheckboxValues = {
+  alcoholic: boolean;
+  solventLike: boolean;
+  floral: boolean;
+  currantLike: boolean;
+  caramelly: boolean;
+  grassy: boolean;
+  tallowFattyAcid: boolean;
+  diacetyl: boolean;
+  tartButyricAcid: boolean;
+  medicinalPhenolic: boolean;
+  sewageLike: boolean;
+  hydrogenSulfide: boolean;
+  sulfurous: boolean;
+  cookedVeg: boolean;
+  oniony: boolean;
+  grainyNotes: boolean;
+  wort: boolean;
+  burntToasted: boolean;
+  oxidized: boolean;
+  citrus: boolean;
+  acetaldehyde: boolean;
+  vanilla: boolean;
+  roughRawBitter: boolean;
+  musty: boolean;
+  astringency: boolean;
+  metallic: boolean;
+  lightStruck: boolean;
+  sour: boolean;
+  vinegary: boolean;
+  cheesyIsovalericAcid: boolean;
+};
+
+export const initialCheckboxValues: CheckboxValues = {
+  alcoholic: false,
+  solventLike: false,
+  floral: false,
+  currantLike: false,
+  caramelly: false,
+  grassy: false,
+  tallowFattyAcid: false,
+  diacetyl: false,
+  tartButyricAcid: false,
+  medicinalPhenolic: false,
+  sewageLike: false,
+  hydrogenSulfide: false,
+  sulfurous: false,
+  cookedVeg: false,
+  oniony: false,
+  grainyNotes: false,
+  wort: false,
+  burntToasted: false,
+  oxidized: false,
+  citrus: false,
+  acetaldehyde: false,
+  vanilla: false,
+  roughRawBitter: false,
+  musty: false,
+  astringency: false,
+  metallic: false,
+  lightStruck: false,
+  sour: false,
+  vinegary: false,
+  cheesyIsovalericAcid: false,
+};

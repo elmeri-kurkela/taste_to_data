@@ -105,7 +105,7 @@ export const TastingForm = () => {
         throw new Error(message)
       }
 
-      let savedSession: { session_code?: unknown }
+      let savedSession: unknown
       try {
         savedSession = await response.json()
       } catch {
@@ -115,11 +115,14 @@ export const TastingForm = () => {
       }
 
       if (
+        typeof savedSession !== "object" ||
+        savedSession === null ||
+        !("session_code" in savedSession) ||
         typeof savedSession.session_code !== "string" ||
-        !savedSession.session_code
+        !savedSession.session_code.trim()
       ) {
         throw new Error(
-          "The session may have been saved, but no session code was returned.",
+          "The session may have been saved, but the server returned an invalid session code.",
         )
       }
 

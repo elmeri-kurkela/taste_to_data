@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import "../../styles/App.css"
 import { CustomButton } from "../../ui/CustomButton"
 import RadioSelector from "../../ui/RadioSelector"
@@ -41,11 +41,17 @@ export const TastingForm = () => {
   const [detailedDescription, setDetailedDescription] =
     useState<CheckboxValues>(initialCheckboxValues)
   const [submitMessage, setSubmitMessage] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const submissionInProgress = useRef(false)
 
   // Function for validating tasterID / Accepts only values between P1 - P99
   const isValidTasterId = (value: string) => /^P(?:[1-9]|[1-9]\d)$/.test(value)
 
   const submitTasting = async () => {
+    if (submissionInProgress.current) {
+      return
+    }
+
     // The browser check improves feedback, but the backend validates again.
     const normalizedTasterId = tasterName.trim().toUpperCase()
 
@@ -53,6 +59,9 @@ export const TastingForm = () => {
       setSubmitMessage("Taster ID must be P1 - P99.")
       return
     }
+
+    submissionInProgress.current = true
+    setIsSubmitting(true)
 
     try {
       // Vite proxies this relative API path to the backend in development.
@@ -122,6 +131,9 @@ export const TastingForm = () => {
           ? error.message
           : "Could not save the tasting session. Please try again.",
       )
+    } finally {
+      submissionInProgress.current = false
+      setIsSubmitting(false)
     }
   }
 
@@ -207,7 +219,10 @@ export const TastingForm = () => {
         <p>Detailed description</p>
         <CheckboxList onChange={setDetailedDescription} />
         {/* Other, what? -field needed here*/}
-        <CustomButton text="Submit" onClick={() => void submitTasting()} />
+        <CustomButton
+          text={isSubmitting ? "Saving..." : "Submit"}
+          onClick={() => void submitTasting()}
+        />
         {submitMessage && <p role="status">{submitMessage}</p>}
       </div>
     </div>

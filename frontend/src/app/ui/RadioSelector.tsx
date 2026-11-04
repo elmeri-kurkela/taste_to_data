@@ -8,7 +8,7 @@ interface RadioBoxProps extends UseRadioProps {
 }
 
 interface RadioSelectorProps {
-  options: string[];
+  options: readonly string[];
   value: string;
   onChange: (value: string) => void;
 }

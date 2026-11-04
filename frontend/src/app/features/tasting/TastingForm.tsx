@@ -1,19 +1,19 @@
-import { useState } from "react"
-import "../../styles/App.css"
-import { CustomButton } from "../../ui/CustomButton"
-import RadioSelector from "../../ui/RadioSelector"
-import { TextField } from "../../ui/TextField"
-import { CheckboxList } from "./CheckboxList"
-import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues"
+import { useState } from "react";
+import "../../styles/App.css";
+import { CustomButton } from "../../ui/CustomButton";
+import RadioSelector from "../../ui/RadioSelector";
+import { TextField } from "../../ui/TextField";
+import { CheckboxList } from "./CheckboxList";
+import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues";
 
 //Let me cook T. Jasper
 export const TastingForm = () => {
-  const date = new Date().toLocaleDateString("fi-FI")
+  const date = new Date().toLocaleDateString("fi-FI");
 
-  const [tasterName, setTasterName] = useState("")
-  const appearanceValues = ["1", "2", "3", "4", "5"]
-  const [clarity, setClarity] = useState("1")
-  const [foam, setFoam] = useState("1")
+  const [tasterName, setTasterName] = useState("");
+  const appearanceValues = ["1", "2", "3", "4", "5"];
+  const [clarity, setClarity] = useState("1");
+  const [foam, setFoam] = useState("1");
 
   const glassValues = [
     "A",
@@ -28,30 +28,30 @@ export const TastingForm = () => {
     "J",
     "K",
     "L",
-  ]
-  const [glass, setGlass] = useState("A")
+  ];
+  const [glass, setGlass] = useState("A");
 
-  const values = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
-  const [maltiness, setMaltiness] = useState("1")
-  const [hopAroma, setHopAroma] = useState("1")
-  const [body, setBody] = useState("1")
-  const [fruitiness, setFruitiness] = useState("1")
-  const [sweetness, setSweetness] = useState("1")
-  const [bitterness, setBitterness] = useState("1")
+  const values = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+  const [maltiness, setMaltiness] = useState("1");
+  const [hopAroma, setHopAroma] = useState("1");
+  const [body, setBody] = useState("1");
+  const [fruitiness, setFruitiness] = useState("1");
+  const [sweetness, setSweetness] = useState("1");
+  const [bitterness, setBitterness] = useState("1");
   const [detailedDescription, setDetailedDescription] =
-    useState<CheckboxValues>(initialCheckboxValues)
-  const [submitMessage, setSubmitMessage] = useState("")
+    useState<CheckboxValues>(initialCheckboxValues);
+  const [submitMessage, setSubmitMessage] = useState("");
 
   // Function for validating tasterID / Accepts only values between P1 - P99
-  const isValidTasterId = (value: string) => /^P(?:[1-9]|[1-9]\d)$/.test(value)
+  const isValidTasterId = (value: string) => /^P(?:[1-9]|[1-9]\d)$/.test(value);
 
   const submitTasting = async () => {
     // The browser check improves feedback, but the backend validates again.
-    const normalizedTasterId = tasterName.trim().toUpperCase()
+    const normalizedTasterId = tasterName.trim().toUpperCase();
 
     if (!isValidTasterId(normalizedTasterId)) {
-      setSubmitMessage("Taster ID must be P1 - P99.")
-      return
+      setSubmitMessage("Taster ID must be P1 - P99.");
+      return;
     }
 
     try {
@@ -79,26 +79,26 @@ export const TastingForm = () => {
           },
           detailedDescription,
         }),
-      })
+      });
 
       if (!response.ok) {
-        const errorBody: { message?: string } = await response.json()
+        const errorBody: { message?: string } = await response.json();
         throw new Error(
           errorBody.message ?? "The tasting session could not be saved.",
-        )
+        );
       }
 
-      const savedSession: { session_code: string } = await response.json()
-      setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`)
+      const savedSession: { session_code: string } = await response.json();
+      setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`);
     } catch (error) {
-      console.error(error)
+      console.error(error);
       setSubmitMessage(
         error instanceof Error
           ? error.message
           : "Could not save the tasting session. Please try again.",
-      )
+      );
     }
-  }
+  };
 
   return (
     <div className="page">
@@ -186,5 +186,5 @@ export const TastingForm = () => {
         {submitMessage && <p role="status">{submitMessage}</p>}
       </div>
     </div>
-  )
-}
+  );
+};

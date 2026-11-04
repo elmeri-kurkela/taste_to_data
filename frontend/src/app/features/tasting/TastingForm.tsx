@@ -82,13 +82,38 @@ export const TastingForm = () => {
       })
 
       if (!response.ok) {
-        const errorBody: { message?: string } = await response.json()
+        let message = "The tasting session could not be saved."
+
+        try {
+          const errorBody: { message?: unknown } = await response.json()
+          if (typeof errorBody.message === "string" && errorBody.message.trim()) {
+            message = errorBody.message
+          }
+        } catch {
+          // Keep the fallback when the response is empty or invalid JSON.
+        }
+
+        throw new Error(message)
+      }
+
+      let savedSession: { session_code?: unknown }
+      try {
+        savedSession = await response.json()
+      } catch {
         throw new Error(
-          errorBody.message ?? "The tasting session could not be saved.",
+          "The session may have been saved, but the server returned an invalid response.",
         )
       }
 
-      const savedSession: { session_code: string } = await response.json()
+      if (
+        typeof savedSession.session_code !== "string" ||
+        !savedSession.session_code
+      ) {
+        throw new Error(
+          "The session may have been saved, but no session code was returned.",
+        )
+      }
+
       setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`)
     } catch (error) {
       console.error(error)

@@ -1,8 +1,8 @@
 import { useState } from "react"
+import "../../styles/App.css"
 import { CustomButton } from "../../ui/CustomButton"
 import RadioSelector from "../../ui/RadioSelector"
 import { TextField } from "../../ui/TextField"
-import "../../styles/App.css";
 import { CheckboxList } from "./CheckboxList"
 import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues"
 
@@ -42,10 +42,15 @@ export const TastingForm = () => {
     useState<CheckboxValues>(initialCheckboxValues)
   const [submitMessage, setSubmitMessage] = useState("")
 
+  // Function for validating tasterID / Accepts only values between P1 - P99
+  const isValidTasterId = (value: string) => /^P(?:[1-9]|[1-9]\d)$/.test(value)
+
   const submitTasting = async () => {
     // The browser check improves feedback, but the backend validates again.
-    if (!tasterName.trim()) {
-      setSubmitMessage("Enter your taster ID before submitting.")
+    const normalizedTasterId = tasterName.trim().toUpperCase()
+
+    if (!isValidTasterId(normalizedTasterId)) {
+      setSubmitMessage("Taster ID must be P1 - P99.")
       return
     }
 
@@ -57,7 +62,7 @@ export const TastingForm = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          tasterName: tasterName.trim(),
+          tasterName: normalizedTasterId,
           glass,
           appearance: {
             clarity: Number(clarity),
@@ -105,7 +110,7 @@ export const TastingForm = () => {
             text="Taster ID"
             placeholder="Enter your taster ID"
             value={tasterName}
-            onChange={setTasterName}
+            onChange={(value) => setTasterName(value.toUpperCase())}
           />
           <p>Glass</p>
           <RadioSelector

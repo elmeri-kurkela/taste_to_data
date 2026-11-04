@@ -5,11 +5,13 @@ import { logger } from "../lib/logger.js"
 export const requestLogger = pinoHttp({
   logger,
   genReqId: (_req, res) => {
+    // Generate an internal correlation ID and return it so clients can report it.
     const requestId = randomUUID()
     res.setHeader("X-Request-Id", requestId)
     return requestId
   },
   serializers: {
+    // Keep request logs to safe fields; omit headers, bodies, and query strings.
     req: (req) => ({
       id: req.id,
       method: req.method,
@@ -19,6 +21,4 @@ export const requestLogger = pinoHttp({
       statusCode: res.statusCode,
     }),
   },
-  customLogLevel: (_req, res, error) =>
-    error || res.statusCode >= 500 ? "error" : "info",
 })

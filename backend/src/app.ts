@@ -1,5 +1,6 @@
 import express from "express"
 import { prisma } from "./lib/prisma.js"
+import { errorHandler } from "./middleware/errorHandler.js"
 import { requestLogger } from "./middleware/requestLogger.js"
 import { tastingSessionLimiter } from "./middleware/tastingSessionLimiter.js"
 import tastingSessionRoutes from "./routes/tastingSessionRoutes.js"
@@ -27,5 +28,7 @@ app.get("/api/health", async (_req, res) => {
     })
   }
 })
+
+app.use(errorHandler)
 
 export default app

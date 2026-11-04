@@ -13,20 +13,12 @@ app.use(express.json())
 app.use("/api/tasting-sessions", tastingSessionRoutes)
 
 app.get("/api/health", async (_req, res) => {
-  try {
-    // A trivial query verifies both the API process and its database connection.
-    await prisma.$queryRaw`SELECT 1`
+  // A trivial query verifies both the API process and its database connection.
+  await prisma.$queryRaw`SELECT 1`
 
-    res.json({
-      message: "Database connection is working!!",
-    })
-  } catch (error) {
-    console.error(error)
-
-    res.status(500).json({
-      message: "Database connection failed",
-    })
-  }
+  res.json({
+    message: "Database connection is working!!",
+  })
 })
 
 app.use(errorHandler)

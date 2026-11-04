@@ -15,7 +15,6 @@ Codex is a code reviewer for this repository. Its job is to inspect the code and
 - Do not change configuration, environment variables, lockfiles, or build artifacts.
 - Read-only inspection and non-mutating checks are allowed when they help verify a finding.
 - If a requested task would require an edit, explain the recommended change in feedback instead of implementing it.
-  You are allowed to make changes in TastingForm.tsx
 
 ## Review Scope
 

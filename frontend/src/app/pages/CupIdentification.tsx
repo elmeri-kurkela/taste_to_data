@@ -1,115 +1,153 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
-import { Layout } from "../components/layout/Layout";
-import "../styles/CupIdentification.css";
+import {
+  Box,
+  Flex,
+  Text,
+  VStack,
+  FormControl,
+  FormLabel,
+  Input,
+} from "@chakra-ui/react";
 
-const cupNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+import RadioSelector from "../ui/RadioSelector";
+import { TextField } from "../ui/TextField";
+import { CustomButton } from "../ui/CustomButton";
+
+const cups = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 
 export default function CupIdentification() {
-  const [selectedCup, setSelectedCup] = useState<number | null>(null);
+  const [selectedCup, setSelectedCup] = useState("");
   const [drink, setDrink] = useState("");
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  // Back button
+  const handleBack = () => {
+    window.location.href = "/";
+  };
 
-    if (selectedCup === null || !drink.trim() || !date) {
-      setMessage("Valitse lasin numero ja täytä molemmat kentät.");
+  // Submit button
+  const handleSubmit = () => {
+    if (!selectedCup || !drink.trim() || !date) {
+      setMessage("Please fill in all fields.");
       return;
     }
 
-    const formattedDate = date.split("-").reverse().join(".");
+    setMessage(`Cup: ${selectedCup}, Drink: ${drink}, Date: ${date}`);
+  };
 
-    setMessage(
-      `Testi: lasi ${selectedCup}, juoma ${drink.trim()}, päivämäärä ${formattedDate}. Tietoja ei vielä tallenneta.`,
-    );
-  }
+  // Shared styling for form fields
+  const fieldStyles = {
+    ".chakra-form-control": {
+      display: "grid",
+      gridTemplateColumns: {
+        base: "1fr",
+        md: "190px minmax(0, 1fr)",
+      },
+      alignItems: "center",
+      gap: 4,
+    },
+    ".chakra-form__label": {
+      marginBottom: 0,
+      fontSize: "xl",
+      color: "black",
+    },
+    ".chakra-input": {
+      background: "#D9D9D9",
+      color: "black",
+      textAlign: "center",
+      height: "48px",
+    },
+  };
 
   return (
-    <div className="cup-page">
-      <Layout>
-        <div className="cup-page__main">
-          {/* Rakennamme sivun sisällön tänne */}
-          <h1 className="cup-page__sr-only">Lasin tunnistus</h1>
+    <Box width="100%" minHeight="80vh" bg="white" color="black" px={6} py={12}>
+      {/* Cup selection */}
+      <Flex justify="center" align="center" gap={6} wrap="wrap">
+        <Text
+          bg="black"
+          color="white"
+          borderRadius="full"
+          px={8}
+          py={2}
+          fontSize="xl"
+        >
+          Lasi
+        </Text>
 
-          <form onSubmit={handleSubmit} onChange={() => setMessage("")}>
-            <fieldset className="cup-page__selection">
-              <legend className="cup-page__sr-only">
-                Valitse lasin numero
-              </legend>
+        <Box
+          sx={{
+            ".radio-selector": {
+              flexWrap: "wrap",
+              justifyContent: "center",
+            },
+          }}
+        >
+          <RadioSelector
+            options={cups}
+            value={selectedCup}
+            onChange={setSelectedCup}
+          />
+        </Box>
+      </Flex>
 
-              <div className="cup-page__selection-row">
-                <span className="cup-page__label" aria-hidden="true">
-                  Lasi
-                </span>
+      {/* Form fields */}
+      <VStack
+        spacing={12}
+        maxW="620px"
+        mx="auto"
+        mt={{ base: 12, md: 32 }}
+        align="stretch"
+      >
+        <Box sx={fieldStyles}>
+          <TextField text="Juoma lasissa:" value={drink} onChange={setDrink} />
+        </Box>
 
-                <div className="cup-page__numbers">
-                  {cupNumbers.map((number) => (
-                    <label className="cup-page__number" key={number}>
-                      <input
-                        type="radio"
-                        name="cupNumber"
-                        value={number}
-                        checked={selectedCup === number}
-                        onChange={() => setSelectedCup(number)}
-                        required
-                      />
-                      <span>{number}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            </fieldset>
+        <Box sx={fieldStyles}>
+          <FormControl>
+            <FormLabel>Päivämäärä:</FormLabel>
+            <Input
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+            />
+          </FormControl>
+        </Box>
+      </VStack>
 
-            <div className="cup-page__fields">
-              <div className="cup-page__field">
-                <label htmlFor="cup-drink">Juoma lasissa:</label>
+      {/* Action buttons */}
+      <Flex
+        justify="space-between"
+        maxW="620px"
+        mx="auto"
+        mt={16}
+        gap={4}
+        sx={{
+          ".chakra-button": {
+            width: "130px",
+            height: "44px",
+            bg: "black",
+            color: "white",
+            borderColor: "black",
+            borderRadius: "6px",
+          },
+          ".chakra-button:hover": {
+            bg: "#333",
+            color: "white",
+          },
+        }}
+      >
+        <CustomButton text="Takaisin" onClick={handleBack} />
 
-                <input
-                  id="cup-drink"
-                  name="drink"
-                  type="text"
-                  value={drink}
-                  onChange={(event) => setDrink(event.target.value)}
-                  maxLength={100}
-                  required
-                />
-              </div>
+        <CustomButton text="Lähetä" onClick={handleSubmit} />
+      </Flex>
 
-              <div className="cup-page__field">
-                <label htmlFor="cup-date">Päivämäärä:</label>
-
-                <input
-                  id="cup-date"
-                  name="date"
-                  type="date"
-                  value={date}
-                  onChange={(event) => setDate(event.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="cup-page__actions">
-              <a className="cup-page__button" href="/">
-                Takaisin
-              </a>
-
-              <button
-                className="cup-page__button cup-page__button--submit"
-                type="submit"
-              >
-                Lähetä
-              </button>
-            </div>
-
-            <p className="cup-page__message" role="status">
-              {message}
-            </p>
-          </form>
-        </div>
-      </Layout>
-    </div>
+      {/* Submission feedback */}
+      {message && (
+        <Text mt={6} textAlign="center" color="black" role="status">
+          {message}
+        </Text>
+      )}
+    </Box>
   );
 }

@@ -2,8 +2,23 @@ import { useState } from "react";
 import "../styles/App.css";
 import { TextField } from "../ui/TextField";
 import RadioSelector from "../ui/RadioSelector";
-import { glasses } from "../ui/RadioSelectorList";
+//import { glasses } from "../ui/RadioSelectorList";
 import { CustomButton } from "../ui/CustomButton";
+
+const glasses = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+] as const;
 
 export const TasterInformationPage = () => {
   const date = new Date().toLocaleDateString("fi-FI");

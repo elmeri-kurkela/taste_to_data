@@ -52,10 +52,10 @@ export const TastingForm = () => {
         },
         body: JSON.stringify({
           tasterName: normalizedTasterId,
-          glass: radioValues.glass,
+          //glass: radioValues.glass,
           appearance: {
-            clarity: Number(radioValues.clarity),
-            beerHead: Number(radioValues.foam),
+            //clarity: Number(radioValues.clarity),
+            //beerHead: Number(radioValues.foam),
           },
           // Radio controls keep strings for display; the API expects numbers.
           flavor: {

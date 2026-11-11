@@ -7,8 +7,8 @@ const theme = extendTheme({
     card: "#ECECEC",
   },
   fonts: {
-    heading: `"Source Serif 4", Georgia, serif`,
-    body: `"Source Serif 4", Georgia, serif`,
+    heading: `"DM Sans", system-ui, sans-serif`,
+    body: `"DM Sans", system-ui, sans-serif`,
   },
 });
 

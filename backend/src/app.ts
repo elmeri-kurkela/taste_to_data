@@ -8,7 +8,7 @@ import tastingSessionRoutes from "./routes/tastingSessionRoutes.js"
 const app = express()
 
 app.use(requestLogger)
-app.use("/api/tasting-sessions", tastingSessionLimiter)
+app.post("/api/tasting-sessions", tastingSessionLimiter)
 app.use(express.json())
 app.use("/api/tasting-sessions", tastingSessionRoutes)
 

@@ -1,16 +1,16 @@
 import {
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
   Radar,
   RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
   ResponsiveContainer,
-} from "recharts";
-import type { TastingSessionResult } from "../types/tastingSessionResult";
+} from "recharts"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
 type SpiderChartProps = {
-  sessions: TastingSessionResult[];
-};
+  sessions: TastingSessionResult[]
+}
 
 const flavorMetrics = [
   { key: "sweetness", category: "Sweetness" },
@@ -19,22 +19,23 @@ const flavorMetrics = [
   { key: "hop_aroma", category: "Hop aroma" },
   { key: "richness", category: "Richness" },
   { key: "fruitiness", category: "Fruitiness" },
-] as const;
+] as const
 
 const SpiderChart = ({ sessions }: SpiderChartProps) => {
   const data = flavorMetrics.flatMap(({ key, category }) => {
     const ratings = sessions.flatMap((session) =>
       session.flavor === null ? [] : [session.flavor[key]],
-    );
+    )
 
-    if (ratings.length === 0) return [];
+    if (ratings.length === 0) return []
 
-    const average = ratings.reduce((total, rating) => total + rating, 0) / ratings.length;
-    return [{ category, value: Number(average.toFixed(1)) }];
-  });
+    const average =
+      ratings.reduce((total, rating) => total + rating, 0) / ratings.length
+    return [{ category, value: Number(average.toFixed(1)) }]
+  })
 
   if (data.length === 0) {
-    return <p role="status">No flavor ratings are available.</p>;
+    return <p role="status">No flavor ratings are available.</p>
   }
 
   return (
@@ -55,7 +56,7 @@ const SpiderChart = ({ sessions }: SpiderChartProps) => {
         </RadarChart>
       </ResponsiveContainer>
     </div>
-  );
-};
+  )
+}
 
-export default SpiderChart;
+export default SpiderChart

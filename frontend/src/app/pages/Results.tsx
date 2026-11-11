@@ -13,6 +13,7 @@ type ResultsState =
 
 export const ResultsPage = () => {
   const [results, setResults] = useState<ResultsState>({ status: "loading" })
+  const [selectedDate, setSelectedDate] = useState("")
 
   useEffect(() => {
     const controller = new AbortController()
@@ -60,8 +61,18 @@ export const ResultsPage = () => {
     return () => controller.abort()
   }, [])
 
+  const sessions = results.status === "ready" ? results.sessions : []
+  const availableDates = Array.from(
+    new Set(sessions.map((session) => session.date_record.slice(0, 10))),
+  ).sort((first, second) => second.localeCompare(first))
+  const visibleSessions = selectedDate
+    ? sessions.filter(
+        (session) => session.date_record.slice(0, 10) === selectedDate,
+      )
+    : sessions
+
   return (
-    <>
+    <main className="page results-page">
       <h1 className="title">Results</h1>
       {results.status === "loading" && <p role="status">Loading results…</p>}
       {results.status === "error" && <p role="alert">{results.message}</p>}
@@ -70,13 +81,37 @@ export const ResultsPage = () => {
       )}
       {results.status === "ready" && (
         <>
-          <SpiderChart sessions={results.sessions} />
-          <h2 className="title">Results</h2>
-          <FlavourPieChart sessions={results.sessions} />
-          <h3 className="title">Results</h3>
-          <TastingBarChart sessions={results.sessions} />
+          <div className="results-filter">
+            <label htmlFor="tasting-date">Tasting date</label>
+            <input
+              type="date"
+              id="tasting-date"
+              value={selectedDate}
+              min={availableDates.at(-1)}
+              max={availableDates[0]}
+              onChange={(event) => setSelectedDate(event.target.value)}
+            />
+            <button
+              type="button"
+              onClick={() => setSelectedDate("")}
+              disabled={!selectedDate}
+            >
+              All dates
+            </button>
+          </div>
+          {visibleSessions.length === 0 ? (
+            <p role="status">No tasting session is available for this date.</p>
+          ) : (
+            <>
+              <SpiderChart sessions={visibleSessions} />
+              <h2 className="title">Results</h2>
+              <FlavourPieChart sessions={visibleSessions} />
+              <h3 className="title">Results</h3>
+              <TastingBarChart sessions={visibleSessions} />
+            </>
+          )}
         </>
       )}
-    </>
+    </main>
   )
 }

@@ -43,7 +43,7 @@ const FlavourPieChart = ({ sessions }: FlavourPieChartProps) => {
   }
 
   return (
-    <div style={{ width: "100%", height: 300 }}>
+    <div style={{ width: "100%", maxWidth: "700px", height: 300, margin: "0 auto" }}>
       <ResponsiveContainer>
         <PieChart>
           <Pie

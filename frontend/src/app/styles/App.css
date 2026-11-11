@@ -24,10 +24,34 @@
   align-items: center;
 }
 
+.results-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.results-page {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.results-page .title,
+.results-page > p {
+  text-align: center;
+}
+
+.results-filter input,
+.results-filter button {
+  padding: 0.4rem 0.6rem;
+}
+
 .radar-container {
   width: 100%;
   max-width: 500px;
   height: 500px;
+  margin: 0 auto;
 }
 
 /*Radio selector*/

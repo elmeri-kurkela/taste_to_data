@@ -37,11 +37,13 @@ afterEach(() => {
 function makeSession(
   sessionId: number,
   date: string,
+  glass: string,
 ): TastingSessionResult {
   return {
     session_id: sessionId,
     session_code: date.replaceAll("-", ""),
     taster_name: `P${sessionId}`,
+    glass,
     date_record: `${date}T00:00:00.000Z`,
     appearance: { clarity: 3, beer_head: 4 },
     flavor: {
@@ -57,12 +59,12 @@ function makeSession(
   }
 }
 
-describe("ResultsPage date filter", () => {
-  it("filters every chart by date and restores all sessions", async () => {
+describe("ResultsPage filters", () => {
+  it("filters every chart by date and glass and restores all sessions", async () => {
     const sessions = [
-      makeSession(1, "2026-11-10"),
-      makeSession(2, "2026-11-10"),
-      makeSession(3, "2026-11-11"),
+      makeSession(1, "2026-11-10", "1"),
+      makeSession(2, "2026-11-10", "B"),
+      makeSession(3, "2026-11-11", "A"),
     ]
     vi.stubGlobal(
       "fetch",
@@ -87,6 +89,19 @@ describe("ResultsPage date filter", () => {
     expect(screen.getByTestId("radar-sessions").textContent).toBe("1,2")
     expect(screen.getByTestId("pie-sessions").textContent).toBe("1,2")
     expect(screen.getByTestId("bar-sessions").textContent).toBe("1,2")
+
+    fireEvent.change(screen.getByLabelText("Glass"), {
+      target: { value: "A" },
+    })
+
+    expect(screen.getByTestId("radar-sessions").textContent).toBe("1")
+    expect(screen.getByTestId("pie-sessions").textContent).toBe("1")
+    expect(screen.getByTestId("bar-sessions").textContent).toBe("1")
+
+    fireEvent.change(screen.getByLabelText("Glass"), {
+      target: { value: "" },
+    })
+    expect(screen.getByTestId("radar-sessions").textContent).toBe("1,2")
 
     fireEvent.click(screen.getByRole("button", { name: "All dates" }))
 

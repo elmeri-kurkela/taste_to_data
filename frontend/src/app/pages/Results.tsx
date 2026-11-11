@@ -11,9 +11,22 @@ type ResultsState =
   | { status: "empty" }
   | { status: "ready"; sessions: TastingSessionResult[] }
 
+const glassLabels = "ABCDEFGHIJKL".split("")
+
+const normalizeGlass = (glass: string | null) => {
+  if (!glass) return null
+  if (glassLabels.includes(glass)) return glass
+
+  const legacyNumber = Number(glass)
+  return Number.isInteger(legacyNumber) && legacyNumber >= 1 && legacyNumber <= 12
+    ? glassLabels[legacyNumber - 1]
+    : null
+}
+
 export const ResultsPage = () => {
   const [results, setResults] = useState<ResultsState>({ status: "loading" })
   const [selectedDate, setSelectedDate] = useState("")
+  const [selectedGlass, setSelectedGlass] = useState("")
 
   useEffect(() => {
     const controller = new AbortController()
@@ -65,11 +78,17 @@ export const ResultsPage = () => {
   const availableDates = Array.from(
     new Set(sessions.map((session) => session.date_record.slice(0, 10))),
   ).sort((first, second) => second.localeCompare(first))
-  const visibleSessions = selectedDate
-    ? sessions.filter(
-        (session) => session.date_record.slice(0, 10) === selectedDate,
-      )
-    : sessions
+  const availableGlasses = Array.from(
+    new Set(sessions.flatMap((session) => {
+      const glass = normalizeGlass(session.glass)
+      return glass ? [glass] : []
+    })),
+  ).sort()
+  const visibleSessions = sessions.filter(
+    (session) =>
+      (!selectedDate || session.date_record.slice(0, 10) === selectedDate) &&
+      (!selectedGlass || normalizeGlass(session.glass) === selectedGlass),
+  )
 
   return (
     <main className="page results-page">
@@ -98,9 +117,22 @@ export const ResultsPage = () => {
             >
               All dates
             </button>
+            <label htmlFor="tasting-glass">Glass</label>
+            <select
+              id="tasting-glass"
+              value={selectedGlass}
+              onChange={(event) => setSelectedGlass(event.target.value)}
+            >
+              <option value="">All glasses</option>
+              {availableGlasses.map((glass) => (
+                <option key={glass} value={glass}>
+                  Glass {glass}
+                </option>
+              ))}
+            </select>
           </div>
           {visibleSessions.length === 0 ? (
-            <p role="status">No tasting session is available for this date.</p>
+            <p role="status">No tasting sessions match these filters.</p>
           ) : (
             <>
               <SpiderChart sessions={visibleSessions} />

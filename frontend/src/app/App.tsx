@@ -4,6 +4,7 @@ import { ResultsPage } from "./pages/Results";
 import "./styles/App.css";
 import { TasterInformationPage } from "./pages/TasterInformation";
 import { AppearancePage } from "./pages/Appearance";
+import { FlavorDescriptionPage } from "./pages/FlavorDescription";
 
 function App() {
   // Results is currently selected by path until route handling is introduced.
@@ -16,6 +17,8 @@ function App() {
     page = <TasterInformationPage />;
   } else if (path === "/appearance") {
     page = <AppearancePage />;
+  } else if (path === "/flavordescription") {
+    page = <FlavorDescriptionPage />;
   } else {
     page = <TastingForm />;
   }

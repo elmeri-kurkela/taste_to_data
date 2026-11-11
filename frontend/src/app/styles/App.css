@@ -1,3 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --font-main: "DM Sans", system-ui, sans-serif;
+}
+body {
+  font-family: var(--font-main);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
 .page {
   display: flex;
   flex-direction: column;
@@ -10,7 +24,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  width: min(90%, 500px);
+  width: min(90%, 800px);
 }
 
 .title {
@@ -25,6 +39,7 @@
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   font-weight: 600;
   text-align: center;
+  margin: 0;
 }
 .subtitle-small {
   color: "black";
@@ -84,9 +99,6 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
-  .components {
-    width: 80%;
-  }
 }
 
 .form-container {
@@ -111,4 +123,5 @@
 .button-container > * {
   flex: 0 1 auto;
   min-width: 150px;
+  margin-top: 1.5rem;
 }

@@ -126,6 +126,7 @@ export async function getTastingSessions() {
       session_id: true,
       session_code: true,
       taster_name: true,
+      glass: true,
       date_record: true,
       appearance: {
         select: {

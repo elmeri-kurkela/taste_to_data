@@ -137,17 +137,22 @@ describe("results charts", () => {
     ])
   })
 
-  it("renders bar chart averages for each taster", () => {
+  it("renders foam and clarity for every entry, including repeat tasters", () => {
     render(<TastingBarChart sessions={sessions} />)
 
     expect(chartData("bar-chart")).toEqual([
-      { taster: "P1", sweetness: 7, bitterness: 7 },
-      { taster: "P2", sweetness: 4, bitterness: 2 },
+      { taster: "P1 #1", foam: 4, clarity: 3 },
+      { taster: "P1 #2", foam: 4, clarity: 3 },
+      { taster: "P2 #1", foam: 4, clarity: 3 },
     ])
   })
 
   it("shows empty messages when chart data is unavailable", () => {
     const noFlavor = sessions.map((session) => ({ ...session, flavor: null }))
+    const noAppearance = sessions.map((session) => ({
+      ...session,
+      appearance: null,
+    }))
     const noDescriptors = sessions.map((session) => ({
       ...session,
       detailed_des: { citrus: false },
@@ -156,12 +161,15 @@ describe("results charts", () => {
     render(
       <>
         <SpiderChart sessions={noFlavor} />
-        <TastingBarChart sessions={noFlavor} />
+        <TastingBarChart sessions={noAppearance} />
         <FlavourPieChart sessions={noDescriptors} />
       </>,
     )
 
-    expect(screen.getAllByText("No flavor ratings are available.")).toHaveLength(2)
+    expect(screen.getByText("No flavor ratings are available.")).toBeTruthy()
+    expect(
+      screen.getByText("No foam or clarity ratings are available."),
+    ).toBeTruthy()
     expect(screen.getByText("No descriptors were selected.")).toBeTruthy()
   })
 })

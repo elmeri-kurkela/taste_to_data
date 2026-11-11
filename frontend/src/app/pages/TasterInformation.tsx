@@ -19,7 +19,7 @@ export const TasterInformationPage = () => {
     <div className="page">
       <h1 className="title">Maistelulomake</h1>
       <div className="components">
-        <p>{date}</p>
+        <p className="subtitle-small">{date}</p>
         <div className="form-container">
           <TextField
             text="Maistaja"
@@ -29,7 +29,7 @@ export const TasterInformationPage = () => {
           />
         </div>
         <div className="form-container">
-          <p>Lasi</p>
+          <p className="subtitle">Lasi</p>
           <RadioSelector options={glasses} value={glass} onChange={setGlass} />
         </div>
         <CustomButton text="Seuraava" onClick={handleNext} />

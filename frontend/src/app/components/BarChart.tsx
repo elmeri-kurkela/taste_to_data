@@ -14,33 +14,28 @@ type TastingBarChartProps = {
 }
 
 const TastingBarChart = ({ sessions }: TastingBarChartProps) => {
-  const ratingsByTaster = new Map<
-    string,
-    { sweetness: number; bitterness: number; count: number }
-  >()
+  const entriesByTaster = new Map<string, number>()
+  const data = sessions
+    .filter((session) => session.appearance !== null)
+    .slice()
+    .sort(
+      (first, second) =>
+        first.taster_name.localeCompare(second.taster_name) ||
+        first.session_id - second.session_id,
+    )
+    .map((session) => {
+      const entryNumber = (entriesByTaster.get(session.taster_name) ?? 0) + 1
+      entriesByTaster.set(session.taster_name, entryNumber)
 
-  for (const session of sessions) {
-    if (session.flavor === null) continue
-
-    const ratings = ratingsByTaster.get(session.taster_name) ?? {
-      sweetness: 0,
-      bitterness: 0,
-      count: 0,
-    }
-    ratings.sweetness += session.flavor.sweetness
-    ratings.bitterness += session.flavor.bitterness
-    ratings.count += 1
-    ratingsByTaster.set(session.taster_name, ratings)
-  }
-
-  const data = Array.from(ratingsByTaster, ([taster, ratings]) => ({
-    taster,
-    sweetness: Number((ratings.sweetness / ratings.count).toFixed(1)),
-    bitterness: Number((ratings.bitterness / ratings.count).toFixed(1)),
-  })).sort((first, second) => first.taster.localeCompare(second.taster))
+      return {
+        taster: `${session.taster_name} #${entryNumber}`,
+        foam: session.appearance!.beer_head,
+        clarity: session.appearance!.clarity,
+      }
+    })
 
   if (data.length === 0) {
-    return <p role="status">No flavor ratings are available.</p>
+    return <p role="status">No foam or clarity ratings are available.</p>
   }
 
   return (
@@ -67,14 +62,14 @@ const TastingBarChart = ({ sessions }: TastingBarChartProps) => {
       <Tooltip />
       <Legend />
       <Bar
-        dataKey="sweetness"
-        name="Sweetness"
+        dataKey="foam"
+        name="Foam"
         fill="#1e00ff"
         radius={[10, 10, 0, 0]}
       />
       <Bar
-        dataKey="bitterness"
-        name="Bitterness"
+        dataKey="clarity"
+        name="Clarity"
         fill="#746afb"
         radius={[10, 10, 0, 0]}
       />

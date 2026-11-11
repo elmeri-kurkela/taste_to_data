@@ -1,5 +1,11 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
+type FlavourPieChartProps = {
+  sessions: TastingSessionResult[]
+}
+
+// Placeholder chart values remain until the detail counts are mapped.
 const data = [
   // Temporary chart data; these values will eventually come from tasting results.
   { name: "Citrus", value: 5, color: "#F5E40B" },
@@ -12,7 +18,9 @@ const data = [
   },
 ]
 
-const FlavourPieChart = () => {
+const FlavourPieChart = ({ sessions }: FlavourPieChartProps) => {
+  if (sessions.length === 0) return null
+
   return (
     <div style={{ width: "100%", height: 300 }}>
       <ResponsiveContainer>

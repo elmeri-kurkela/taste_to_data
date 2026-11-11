@@ -2,27 +2,8 @@ import { useEffect, useState } from "react"
 import TastingBarChart from "../components/BarChart"
 import FlavourPieChart from "../components/PieChart"
 import SpiderChart from "../components/RadarChart"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 import "../styles/App.css"
-
-type TastingSessionResult = {
-  session_id: number
-  session_code: string
-  taster_name: string
-  date_record: string
-  appearance: { clarity: number; beer_head: number } | null
-  flavor:
-    | {
-        maltiness: number
-        hop_aroma: number
-        richness: number
-        fruitiness: number
-        sweetness: number
-        bitterness: number
-      }
-    | null
-  overall: { overall_tasting: number } | null
-  detailed_des: Record<string, boolean | null> | null
-}
 
 type ResultsState =
   | { status: "loading" }
@@ -89,11 +70,11 @@ export const ResultsPage = () => {
       )}
       {results.status === "ready" && (
         <>
-          <SpiderChart />
+          <SpiderChart sessions={results.sessions} />
           <h2 className="title">Results</h2>
-          <FlavourPieChart />
+          <FlavourPieChart sessions={results.sessions} />
           <h3 className="title">Results</h3>
-          <TastingBarChart />
+          <TastingBarChart sessions={results.sessions} />
         </>
       )}
     </>

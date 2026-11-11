@@ -6,9 +6,16 @@ import {
   PolarRadiusAxis,
   ResponsiveContainer,
 } from "recharts";
+import type { TastingSessionResult } from "../types/tastingSessionResult";
 
-const SpiderChart = () => {
-  // Placeholder values until the selected tasting session is fetched.
+type SpiderChartProps = {
+  sessions: TastingSessionResult[];
+};
+
+const SpiderChart = ({ sessions }: SpiderChartProps) => {
+  if (sessions.length === 0) return null;
+
+  // Placeholder values remain until the flavor metrics are mapped.
   const data = [
     { category: "Sweetness", value: 8 },
     { category: "Acidity", value: 5 },

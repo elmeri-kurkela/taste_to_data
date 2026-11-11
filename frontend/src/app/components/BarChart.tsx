@@ -7,7 +7,13 @@ import {
   XAxis,
   YAxis,
 } from "recharts"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
+type TastingBarChartProps = {
+  sessions: TastingSessionResult[]
+}
+
+// Placeholder chart values remain until the bar chart comparison is defined.
 const data = [
   // Temporary chart data until results are loaded from the API.
   { label: "Taster 1", x: 42, y: 28 },
@@ -16,7 +22,9 @@ const data = [
   { label: "Taster 4", x: 72, y: 64 },
 ]
 
-const TastingBarChart = () => {
+const TastingBarChart = ({ sessions }: TastingBarChartProps) => {
+  if (sessions.length === 0) return null
+
   return (
     <BarChart
       style={{

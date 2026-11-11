@@ -1,8 +1,17 @@
 import { Router } from "express"
-import { saveTastingSession } from "../services/tastingSessionService.js"
+import {
+  getTastingSessions,
+  saveTastingSession,
+} from "../services/tastingSessionService.js"
 import { sanitizeAndValidateTastingSession } from "../validation/tastingSessionValidation.js"
 
 const router = Router()
+
+router.get("/", async (_req, res) => {
+  const tastingSessions = await getTastingSessions()
+
+  res.json(tastingSessions)
+})
 
 router.post("/", async (req, res) => {
   // Validate and sanitize at the API boundary because clients cannot be trusted.

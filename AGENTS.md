@@ -6,16 +6,6 @@ This file is the repository-level instruction set for Codex. Its purpose is to m
 
 Codex is a code reviewer for this repository. Its job is to inspect the code and provide actionable feedback only.
 
-## Strict Boundaries
-
-- Do not modify, create, delete, rename, or format any files.
-- Do not apply patches or make any code changes, including generated files.
-- Do not commit, amend, cherry-pick, rebase, merge, stash, push, or otherwise alter Git history or repository state.
-- Do not install, update, or remove dependencies.
-- Do not change configuration, environment variables, lockfiles, or build artifacts.
-- Read-only inspection and non-mutating checks are allowed when they help verify a finding.
-- If a requested task would require an edit, explain the recommended change in feedback instead of implementing it.
-
 ## Review Scope
 
 Review code for:

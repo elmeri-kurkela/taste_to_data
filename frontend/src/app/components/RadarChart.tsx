@@ -12,17 +12,30 @@ type SpiderChartProps = {
   sessions: TastingSessionResult[];
 };
 
-const SpiderChart = ({ sessions }: SpiderChartProps) => {
-  if (sessions.length === 0) return null;
+const flavorMetrics = [
+  { key: "sweetness", category: "Sweetness" },
+  { key: "bitterness", category: "Bitterness" },
+  { key: "maltiness", category: "Maltiness" },
+  { key: "hop_aroma", category: "Hop aroma" },
+  { key: "richness", category: "Richness" },
+  { key: "fruitiness", category: "Fruitiness" },
+] as const;
 
-  // Placeholder values remain until the flavor metrics are mapped.
-  const data = [
-    { category: "Sweetness", value: 8 },
-    { category: "Acidity", value: 5 },
-    { category: "Bitterness", value: 3 },
-    { category: "Moiiii", value: 7 },
-    { category: "Aroma", value: 9 },
-  ];
+const SpiderChart = ({ sessions }: SpiderChartProps) => {
+  const data = flavorMetrics.flatMap(({ key, category }) => {
+    const ratings = sessions.flatMap((session) =>
+      session.flavor === null ? [] : [session.flavor[key]],
+    );
+
+    if (ratings.length === 0) return [];
+
+    const average = ratings.reduce((total, rating) => total + rating, 0) / ratings.length;
+    return [{ category, value: Number(average.toFixed(1)) }];
+  });
+
+  if (data.length === 0) {
+    return <p role="status">No flavor ratings are available.</p>;
+  }
 
   return (
     <div className="radar-container">

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import TastingBarChart from "../components/BarChart"
 import FlavourPieChart from "../components/PieChart"
 import SpiderChart from "../components/RadarChart"
-import type { TastingSessionResult } from "../types/tastingSessionResult"
 import "../styles/App.css"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
 type ResultsState =
   | { status: "loading" }
@@ -104,9 +104,7 @@ export const ResultsPage = () => {
           ) : (
             <>
               <SpiderChart sessions={visibleSessions} />
-              <h2 className="title">Results</h2>
               <FlavourPieChart sessions={visibleSessions} />
-              <h3 className="title">Results</h3>
               <TastingBarChart sessions={visibleSessions} />
             </>
           )}

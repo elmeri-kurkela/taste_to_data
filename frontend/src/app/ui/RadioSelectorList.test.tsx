@@ -1,0 +1,93 @@
+// @vitest-environment jsdom
+
+import { cleanup, render, screen, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import {
+  initialRadioValues,
+  RadioSelectorList,
+  type RadioValues,
+} from "./RadioSelectorList"
+
+vi.mock("./RadioSelector", () => ({
+  default: ({
+    options,
+    value,
+    onChange,
+  }: {
+    options: readonly string[]
+    value: string
+    onChange: (value: string) => void
+  }) => (
+    <div role="radiogroup">
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          role="radio"
+          aria-checked={value === option}
+          onClick={() => onChange(option)}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  ),
+}))
+
+afterEach(cleanup)
+
+function getField(label: string) {
+  const field = screen.getByText(label).parentElement
+  if (!field) throw new Error(`Missing field ${label}`)
+  return field
+}
+
+describe("RadioSelectorList", () => {
+  it("renders all nine groups with the expected glass and rating choices", () => {
+    render(
+      <RadioSelectorList values={initialRadioValues} onChange={vi.fn()} />,
+    )
+
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(9)
+    const glass = within(getField("Glass"))
+    expect(glass.getAllByRole("radio")).toHaveLength(12)
+    expect(glass.getByRole("radio", { name: "A" }).getAttribute("aria-checked")).toBe(
+      "true",
+    )
+    expect(glass.getByRole("radio", { name: "L" })).toBeTruthy()
+
+    const clarity = within(getField("Clarity"))
+    expect(clarity.getAllByRole("radio")).toHaveLength(5)
+    expect(clarity.getByRole("radio", { name: "1" }).getAttribute("aria-checked")).toBe(
+      "true",
+    )
+
+    const maltiness = within(getField("Maltiness"))
+    expect(maltiness.getAllByRole("radio")).toHaveLength(10)
+    expect(maltiness.getByRole("radio", { name: "10" })).toBeTruthy()
+  })
+
+  it("passes changed selections with all sibling values preserved", async () => {
+    const onChange = vi.fn<(values: RadioValues) => void>()
+    const { rerender } = render(
+      <RadioSelectorList values={initialRadioValues} onChange={onChange} />,
+    )
+
+    await userEvent
+      .setup()
+      .click(within(getField("Maltiness")).getByRole("radio", { name: "10" }))
+
+    const updatedValues = { ...initialRadioValues, maltiness: "10" }
+    expect(onChange).toHaveBeenCalledWith(updatedValues)
+
+    rerender(
+      <RadioSelectorList values={updatedValues} onChange={onChange} />,
+    )
+    expect(
+      within(getField("Maltiness"))
+        .getByRole("radio", { name: "10" })
+        .getAttribute("aria-checked"),
+    ).toBe("true")
+  })
+})

@@ -14,11 +14,51 @@ vi.mock("../ui/CustomButton", () => ({
 }))
 
 vi.mock("../ui/TextField", () => ({
-  TextField: () => <input aria-label="Text field" />,
+  TextField: ({
+    text,
+    placeholder,
+    value,
+    onChange,
+  }: {
+    text: string
+    placeholder?: string
+    value?: string
+    onChange?: (value: string) => void
+  }) => (
+    <label>
+      {text}
+      <input
+        aria-label={text}
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange?.(event.target.value)}
+      />
+    </label>
+  ),
 }))
 
 vi.mock("../ui/RadioSelector", () => ({
-  default: () => <div>Radio selector</div>,
+  default: ({
+    options,
+    value,
+    onChange,
+  }: {
+    options: readonly string[]
+    value: string
+    onChange: (value: string) => void
+  }) => (
+    <div>
+      {options.map((option) => (
+        <button
+          key={option}
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  ),
 }))
 
 vi.mock("../ui/RadioSelectorList", () => ({
@@ -33,6 +73,7 @@ vi.mock("../features/tasting/CheckboxList", () => ({
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  sessionStorage.clear()
 })
 
 function installLocationSpy() {
@@ -47,14 +88,47 @@ function installLocationSpy() {
 }
 
 describe("tasting form pages", () => {
-  it("renders taster information and navigates forward", () => {
+  it("validates and saves taster information before navigating forward", () => {
     render(<TasterInformationPage />)
     expect(screen.getByText("Maistelulomake")).toBeTruthy()
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Maistaja" }), {
+      target: { value: "p7" },
+    })
+    fireEvent.click(screen.getByRole("button", { name: "B" }))
 
     const assign = installLocationSpy()
     fireEvent.click(screen.getByRole("button", { name: "Seuraava" }))
 
     expect(assign).toHaveBeenCalledWith("/appearance")
+    expect(sessionStorage.getItem("tasting.tasterName")).toBe("P7")
+    expect(sessionStorage.getItem("tasting.glass")).toBe("B")
+  })
+
+  it("keeps the user on the page when the taster ID is invalid", () => {
+    render(<TasterInformationPage />)
+
+    const assign = installLocationSpy()
+    fireEvent.click(screen.getByRole("button", { name: "Seuraava" }))
+
+    expect(assign).not.toHaveBeenCalled()
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Taster ID must be P1 - P99.",
+    )
+  })
+
+  it("restores taster information saved from the previous visit", () => {
+    sessionStorage.setItem("tasting.tasterName", "P8")
+    sessionStorage.setItem("tasting.glass", "C")
+
+    render(<TasterInformationPage />)
+
+    expect(
+      (screen.getByRole("textbox", { name: "Maistaja" }) as HTMLInputElement)
+        .value,
+    ).toBe("P8")
+    expect(screen.getByRole("button", { name: "C" }).getAttribute("aria-pressed"))
+      .toBe("true")
   })
 
   it("renders appearance and navigates in both directions", () => {

@@ -1,13 +1,28 @@
-import { Layout } from "./components/layout/Layout"
-import { TastingForm } from "./features/tasting/TastingForm"
-import { ResultsPage } from "./pages/Results"
-import "./styles/App.css"
+import { Routes, Route } from "react-router-dom";
+import { Layout } from "./components/layout/Layout";
+import { TastingForm } from "./features/tasting/TastingForm";
+import { ResultsPage } from "./pages/Results";
+import { LoginPage } from "./pages/login";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import "./styles/App.css";
 
 function App() {
-  // Results is currently selected by path until route handling is introduced.
-  const isResultsPage = window.location.pathname === "/results"
-
-  return <Layout>{isResultsPage ? <ResultsPage /> : <TastingForm />}</Layout>
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<TastingForm />} />
+        <Route
+          path="/results"
+          element={
+            <ProtectedRoute>
+              <ResultsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/login" element={<LoginPage />} />
+      </Routes>
+    </Layout>
+  );
 }
 
-export default App
+export default App;

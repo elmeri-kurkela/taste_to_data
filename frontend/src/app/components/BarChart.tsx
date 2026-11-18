@@ -7,16 +7,37 @@ import {
   XAxis,
   YAxis,
 } from "recharts"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
-const data = [
-  // Temporary chart data until results are loaded from the API.
-  { label: "Taster 1", x: 42, y: 28 },
-  { label: "Taster 2", x: 35, y: 46 },
-  { label: "Taster 3", x: 58, y: 39 },
-  { label: "Taster 4", x: 72, y: 64 },
-]
+type TastingBarChartProps = {
+  sessions: TastingSessionResult[]
+}
 
-const TastingBarChart = () => {
+const TastingBarChart = ({ sessions }: TastingBarChartProps) => {
+  const entriesByTaster = new Map<string, number>()
+  const data = sessions
+    .filter((session) => session.appearance !== null)
+    .slice()
+    .sort(
+      (first, second) =>
+        first.taster_name.localeCompare(second.taster_name) ||
+        first.session_id - second.session_id,
+    )
+    .map((session) => {
+      const entryNumber = (entriesByTaster.get(session.taster_name) ?? 0) + 1
+      entriesByTaster.set(session.taster_name, entryNumber)
+
+      return {
+        taster: `${session.taster_name} #${entryNumber}`,
+        foam: session.appearance!.beer_head,
+        clarity: session.appearance!.clarity,
+      }
+    })
+
+  if (data.length === 0) {
+    return <p role="status">No foam or clarity ratings are available.</p>
+  }
+
   return (
     <BarChart
       style={{
@@ -24,6 +45,7 @@ const TastingBarChart = () => {
         maxWidth: "700px",
         maxHeight: "70vh",
         aspectRatio: 1.618,
+        margin: "0 auto",
       }}
       responsive
       data={data}
@@ -35,12 +57,22 @@ const TastingBarChart = () => {
       }}
     >
       <CartesianGrid />
-      <XAxis dataKey="label" />
+      <XAxis dataKey="taster" />
       <YAxis width="auto" />
       <Tooltip />
       <Legend />
-      <Bar dataKey="x" fill="#1e00ff" radius={[10, 10, 0, 0]} />
-      <Bar dataKey="y" fill="#746afb" radius={[10, 10, 0, 0]} />
+      <Bar
+        dataKey="foam"
+        name="Foam"
+        fill="#1e00ff"
+        radius={[10, 10, 0, 0]}
+      />
+      <Bar
+        dataKey="clarity"
+        name="Clarity"
+        fill="#746afb"
+        radius={[10, 10, 0, 0]}
+      />
     </BarChart>
   )
 }

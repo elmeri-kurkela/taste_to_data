@@ -1,20 +1,49 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts"
+import type { TastingSessionResult } from "../types/tastingSessionResult"
 
-const data = [
-  // Temporary chart data; these values will eventually come from tasting results.
-  { name: "Citrus", value: 5, color: "#F5E40B" },
-  { name: "Hapan", value: 15, color: "#f2ba40" },
-  { name: "Kukkamainen", value: 25, color: "#a964ee" },
-  {
-    name: "Karamellimainen",
-    value: 55,
-    color: "#4135e6",
-  },
+type FlavourPieChartProps = {
+  sessions: TastingSessionResult[]
+}
+
+const colors = [
+  "#F5E40B",
+  "#f2ba40",
+  "#a964ee",
+  "#4135e6",
+  "#49a078",
+  "#e76f51",
+  "#4895ef",
+  "#f28482",
+  "#577590",
+  "#90be6d",
 ]
 
-const FlavourPieChart = () => {
+const FlavourPieChart = ({ sessions }: FlavourPieChartProps) => {
+  const descriptorKeys = new Set(
+    sessions.flatMap((session) =>
+      session.detailed_des === null ? [] : Object.keys(session.detailed_des),
+    ),
+  )
+  const data = Array.from(descriptorKeys)
+    .map((key) => ({
+      name: key.replaceAll("_", " "),
+      value: sessions.filter(
+        (session) => session.detailed_des?.[key] === true,
+      ).length,
+    }))
+    .filter((entry) => entry.value > 0)
+    .sort((first, second) => second.value - first.value)
+    .map((entry, index) => ({
+      ...entry,
+      color: colors[index % colors.length],
+    }))
+
+  if (data.length === 0) {
+    return <p role="status">No descriptors were selected.</p>
+  }
+
   return (
-    <div style={{ width: "100%", height: 300 }}>
+    <div style={{ width: "100%", maxWidth: "700px", height: 300, margin: "0 auto" }}>
       <ResponsiveContainer>
         <PieChart>
           <Pie

@@ -1,17 +1,32 @@
 import RadioSelector from "./RadioSelector";
-import "../styles/App.css";
 
+const appearance = ["1", "2", "3", "4", "5"] as const;
 const scale = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] as const;
-
-//const glasses = ["A","B","C","D","E","F","G","H","I","J",] as const; glasses has been separated from this
+const glasses = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+] as const;
 
 const fields = [
-  { key: "maltiness", label: "Maltaisuus", options: scale },
-  { key: "hopAroma", label: "Humalan aromi", options: scale },
-  { key: "body", label: "Täyteläisyys", options: scale },
-  { key: "fruitiness", label: "Hedelmäisyys", options: scale },
-  { key: "sweetness", label: "Makeus", options: scale },
-  { key: "bitterness", label: "Katkeruus", options: scale },
+  { key: "glass", label: "Glass", options: glasses },
+  { key: "clarity", label: "Clarity", options: appearance },
+  { key: "foam", label: "Foam", options: appearance },
+  { key: "maltiness", label: "Maltiness", options: scale },
+  { key: "hopAroma", label: "Hop Aroma", options: scale },
+  { key: "body", label: "Body", options: scale },
+  { key: "fruitiness", label: "Fruitiness", options: scale },
+  { key: "sweetness", label: "Sweetness", options: scale },
+  { key: "bitterness", label: "Bitterness", options: scale },
 ] as const;
 
 export type RadioValues = Record<(typeof fields)[number]["key"], string>;
@@ -29,10 +44,10 @@ export const RadioSelectorList = ({
   values,
   onChange,
 }: RadioSelectorListProps) => (
-  <div className="components">
+  <>
     {fields.map(({ key, label, options }) => (
       <div className="form-container" key={key}>
-        <p className="subtitle">{label}</p>
+        <p>{label}</p>
         <RadioSelector
           options={options}
           value={values[key]}
@@ -40,5 +55,5 @@ export const RadioSelectorList = ({
         />
       </div>
     ))}
-  </div>
+  </>
 );

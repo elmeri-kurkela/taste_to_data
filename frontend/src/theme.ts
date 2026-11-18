@@ -6,10 +6,6 @@ const theme = extendTheme({
     secondary: "#000000",
     card: "#ECECEC",
   },
-  fonts: {
-    heading: `"DM Sans", system-ui, sans-serif`,
-    body: `"DM Sans", system-ui, sans-serif`,
-  },
 });
 
 export default theme;

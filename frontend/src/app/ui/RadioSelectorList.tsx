@@ -15,6 +15,7 @@ const fields = [
 ] as const;
 
 export type RadioValues = Record<(typeof fields)[number]["key"], string>;
+export type RadioValueKey = keyof RadioValues;
 
 export const initialRadioValues = Object.fromEntries(
   fields.map(({ key, options }) => [key, options[0]]),
@@ -23,6 +24,7 @@ export const initialRadioValues = Object.fromEntries(
 type RadioSelectorListProps = {
   values: RadioValues;
   onChange: (values: RadioValues) => void;
+  fieldsToShow?: readonly RadioValueKey[];
 };
 
 export const RadioSelectorList = ({

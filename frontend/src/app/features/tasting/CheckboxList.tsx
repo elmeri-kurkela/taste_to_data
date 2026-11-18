@@ -38,7 +38,6 @@ const options: { key: keyof CheckboxValues; text: string }[] = [
   { key: "vinegary", text: "Etikkamainen" },
   { key: "cheesyIsovalericAcid", text: "Juustomainen, isovaleriaanahappo" },
 ];
-
 export const CheckboxList = ({ onChange }: CheckboxListProps) => {
   const [isChecked, setIsChecked] = useState<CheckboxValues>(
     initialCheckboxValues,

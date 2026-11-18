@@ -90,4 +90,28 @@ describe("RadioSelectorList", () => {
         .getAttribute("aria-checked"),
     ).toBe("true")
   })
+
+  it("can render only the flavor rating groups", () => {
+    render(
+      <RadioSelectorList
+        values={initialRadioValues}
+        onChange={vi.fn()}
+        fieldsToShow={[
+          "maltiness",
+          "hopAroma",
+          "body",
+          "fruitiness",
+          "sweetness",
+          "bitterness",
+        ]}
+      />,
+    )
+
+    expect(screen.getAllByRole("radiogroup")).toHaveLength(6)
+    expect(screen.queryByText("Glass")).toBeNull()
+    expect(screen.queryByText("Clarity")).toBeNull()
+    expect(screen.queryByText("Foam")).toBeNull()
+    expect(screen.getByText("Maltiness")).toBeTruthy()
+    expect(screen.getByText("Bitterness")).toBeTruthy()
+  })
 })

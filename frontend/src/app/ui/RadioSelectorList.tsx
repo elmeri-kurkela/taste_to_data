@@ -30,6 +30,7 @@ const fields = [
 ] as const;
 
 export type RadioValues = Record<(typeof fields)[number]["key"], string>;
+export type RadioValueKey = keyof RadioValues;
 
 export const initialRadioValues = Object.fromEntries(
   fields.map(({ key, options }) => [key, options[0]]),
@@ -38,14 +39,18 @@ export const initialRadioValues = Object.fromEntries(
 type RadioSelectorListProps = {
   values: RadioValues;
   onChange: (values: RadioValues) => void;
+  fieldsToShow?: readonly RadioValueKey[];
 };
 
 export const RadioSelectorList = ({
   values,
   onChange,
+  fieldsToShow,
 }: RadioSelectorListProps) => (
   <>
-    {fields.map(({ key, label, options }) => (
+    {fields
+      .filter(({ key }) => !fieldsToShow || fieldsToShow.includes(key))
+      .map(({ key, label, options }) => (
       <div className="form-container" key={key}>
         <p>{label}</p>
         <RadioSelector
@@ -54,6 +59,6 @@ export const RadioSelectorList = ({
           onChange={(value) => onChange({ ...values, [key]: value })}
         />
       </div>
-    ))}
+      ))}
   </>
 );

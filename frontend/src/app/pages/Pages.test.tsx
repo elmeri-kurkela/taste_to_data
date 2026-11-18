@@ -62,8 +62,41 @@ vi.mock("../ui/RadioSelector", () => ({
 }))
 
 vi.mock("../ui/RadioSelectorList", () => ({
-  RadioSelectorList: () => <div>Flavor ratings</div>,
-  initialRadioValues: {},
+  RadioSelectorList: ({
+    values,
+    onChange,
+    fieldsToShow,
+  }: {
+    values: Record<string, string>
+    onChange: (values: Record<string, string>) => void
+    fieldsToShow?: readonly string[]
+  }) => (
+    <div>
+      <div>Flavor ratings</div>
+      {fieldsToShow?.map((field) => (
+        <div key={field}>
+          <span>{field}</span>
+          <button
+            onClick={() => onChange({ ...values, [field]: "8" })}
+          >
+            Set {field}
+          </button>
+          <span>{values[field]}</span>
+        </div>
+      ))}
+    </div>
+  ),
+  initialRadioValues: {
+    glass: "A",
+    clarity: "1",
+    foam: "1",
+    maltiness: "1",
+    hopAroma: "1",
+    body: "1",
+    fruitiness: "1",
+    sweetness: "1",
+    bitterness: "1",
+  },
 }))
 
 vi.mock("../features/tasting/CheckboxList", () => ({
@@ -165,6 +198,9 @@ describe("tasting form pages", () => {
   it("renders flavor description and navigates in both directions", () => {
     render(<FlavorDescriptionPage />)
     expect(screen.getByText("Flavor ratings")).toBeTruthy()
+    expect(screen.getByText("maltiness")).toBeTruthy()
+    expect(screen.queryByText("glass")).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: "Set maltiness" }))
 
     const assign = installLocationSpy()
     fireEvent.click(screen.getByRole("button", { name: "Takaisin" }))
@@ -174,6 +210,15 @@ describe("tasting form pages", () => {
       ["/appearance"],
       ["/detaileddescription"],
     ])
+    expect(sessionStorage.getItem("tasting.maltiness")).toBe("8")
+  })
+
+  it("restores saved flavor ratings", () => {
+    sessionStorage.setItem("tasting.hopAroma", "9")
+
+    render(<FlavorDescriptionPage />)
+
+    expect(screen.getByText("9")).toBeTruthy()
   })
 
   it("renders detailed description and navigates back", () => {

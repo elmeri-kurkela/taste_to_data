@@ -58,6 +58,7 @@ function makeSession(
     session_id: sessionId,
     session_code: "10112026",
     taster_name: tasterName,
+    glass: "A",
     date_record: "2026-11-10T00:00:00.000Z",
     appearance: { clarity: 3, beer_head: 4 },
     flavor,

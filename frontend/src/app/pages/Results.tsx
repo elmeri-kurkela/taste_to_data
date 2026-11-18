@@ -91,7 +91,7 @@ export const ResultsPage = () => {
   )
 
   return (
-    <main className="page results-page">
+    <div className="page results-page">
       <h1 className="title">Results</h1>
       {results.status === "loading" && <p role="status">Loading results…</p>}
       {results.status === "error" && <p role="alert">{results.message}</p>}
@@ -142,6 +142,6 @@ export const ResultsPage = () => {
           )}
         </>
       )}
-    </main>
+    </div>
   )
 }

@@ -4,12 +4,11 @@ import { CustomButton } from "../../ui/CustomButton";
 import { TextField } from "../../ui/TextField";
 import { CheckboxList } from "./CheckboxList";
 import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues";
+import { RadioSelectorList } from "../../ui/RadioSelectorList";
 import {
-  RadioSelectorList,
   initialRadioValues,
   type RadioValues,
-} from "../../ui/RadioSelectorList";
-
+} from "../../ui/RadioSelectorList.constants";
 //Let me cook T. Jasper
 export const TastingForm = () => {
   const date = new Date().toLocaleDateString("fi-FI");

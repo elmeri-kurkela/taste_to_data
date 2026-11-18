@@ -12,8 +12,20 @@ vi.mock("./components/layout/Layout", () => ({
   ),
 }))
 
-vi.mock("./features/tasting/TastingForm", () => ({
-  TastingForm: () => <div>Tasting form page</div>,
+vi.mock("./pages/TasterInformation", () => ({
+  TasterInformationPage: () => <div>Taster information page</div>,
+}))
+
+vi.mock("./pages/Appearance", () => ({
+  AppearancePage: () => <div>Appearance page</div>,
+}))
+
+vi.mock("./pages/FlavorDescription", () => ({
+  FlavorDescriptionPage: () => <div>Flavor description page</div>,
+}))
+
+vi.mock("./pages/DetailedDescription", () => ({
+  DetailedDescriptionPage: () => <div>Detailed description page</div>,
 }))
 
 vi.mock("./pages/Results", () => ({
@@ -28,12 +40,12 @@ afterEach(() => {
 })
 
 describe("App", () => {
-  it("shows the tasting form at the default path", () => {
+  it("shows taster information at the default path", () => {
     window.history.replaceState({}, "", "/")
 
     render(<App />)
 
-    expect(screen.getByText("Tasting form page")).toBeTruthy()
+    expect(screen.getByText("Taster information page")).toBeTruthy()
     expect(screen.queryByText("Results page")).toBeNull()
   })
 
@@ -43,7 +55,28 @@ describe("App", () => {
     render(<App />)
 
     expect(screen.getByText("Results page")).toBeTruthy()
-    expect(screen.queryByText("Tasting form page")).toBeNull()
+    expect(screen.queryByText("Taster information page")).toBeNull()
+  })
+
+  it.each([
+    ["/tasterinformation", "Taster information page"],
+    ["/appearance", "Appearance page"],
+    ["/flavordescription", "Flavor description page"],
+    ["/detaileddescription", "Detailed description page"],
+  ])("shows the matching page at %s", (path, pageText) => {
+    window.history.replaceState({}, "", path)
+
+    render(<App />)
+
+    expect(screen.getByText(pageText)).toBeTruthy()
+  })
+
+  it("falls back to taster information for an unknown path", () => {
+    window.history.replaceState({}, "", "/unknown")
+
+    render(<App />)
+
+    expect(screen.getByText("Taster information page")).toBeTruthy()
   })
 })
 

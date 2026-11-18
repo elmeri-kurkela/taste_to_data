@@ -7,7 +7,7 @@
     "dev": "concurrently --kill-others-on-fail \"npm run dev:frontend\" \"npm run dev:backend\"",
     "dev:frontend": "vite",
     "dev:backend": "npm run dev --prefix backend",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm --prefix backend run build",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
     "test:frontend": "vitest run --passWithNoTests frontend/src",

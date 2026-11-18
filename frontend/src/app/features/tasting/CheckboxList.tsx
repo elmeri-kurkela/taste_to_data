@@ -7,14 +7,18 @@ import {
 
 type CheckboxListProps = {
   onChange?: (values: CheckboxValues) => void
+  initialValues?: CheckboxValues
 }
 
-export const CheckboxList = ({ onChange }: CheckboxListProps) => {
+export const CheckboxList = ({
+  onChange,
+  initialValues = initialCheckboxValues,
+}: CheckboxListProps) => {
   const [isChecked, setIsChecked] = useState<CheckboxValues>(
-    initialCheckboxValues,
+    initialValues,
   )
 
-  // Lift the complete checkbox object to TastingForm for API submission.
+  // Lift the complete checkbox object to the parent for draft storage and submission.
   useEffect(() => {
     onChange?.(isChecked)
   }, [isChecked, onChange])

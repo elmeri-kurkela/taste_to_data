@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { AppearancePage } from "./Appearance"
 import { DetailedDescriptionPage } from "./DetailedDescription"
@@ -100,7 +106,19 @@ vi.mock("../ui/RadioSelectorList", () => ({
 }))
 
 vi.mock("../features/tasting/CheckboxList", () => ({
-  CheckboxList: () => <div>Detailed checkboxes</div>,
+  CheckboxList: ({
+    initialValues,
+    onChange,
+  }: {
+    initialValues: { citrus: boolean }
+    onChange: (values: { citrus: boolean }) => void
+  }) => (
+    <div>
+      <div>Detailed checkboxes</div>
+      <span>{initialValues.citrus ? "Citrus selected" : "Citrus not selected"}</span>
+      <button onClick={() => onChange({ citrus: true })}>Select citrus</button>
+    </div>
+  ),
 }))
 
 afterEach(() => {
@@ -229,5 +247,95 @@ describe("tasting form pages", () => {
     fireEvent.click(screen.getByRole("button", { name: "Takaisin" }))
 
     expect(assign).toHaveBeenCalledWith("/flavordescription")
+  })
+
+  it("submits the complete saved tasting session and clears its draft", async () => {
+    const draft = {
+      "tasting.tasterName": "P7",
+      "tasting.glass": "B",
+      "tasting.clarity": "4",
+      "tasting.foam": "2",
+      "tasting.maltiness": "3",
+      "tasting.hopAroma": "7",
+      "tasting.body": "8",
+      "tasting.fruitiness": "6",
+      "tasting.sweetness": "5",
+      "tasting.bitterness": "9",
+      "tasting.overallScore": "5",
+    }
+    Object.entries(draft).forEach(([key, value]) =>
+      sessionStorage.setItem(key, value),
+    )
+    const detailedDescription = {
+      citrus: true,
+      alcoholicFuselNotes: false,
+      solventLike: false,
+      floral: false,
+      currantLike: false,
+      caramelly: false,
+      grassy: false,
+      tallowFattyAcid: false,
+      diacetyl: false,
+      tartButyricAcid: false,
+      medicinalPhenolic: false,
+      sewageLike: false,
+      hydrogenSulfide: false,
+      sulfurous: false,
+      cookedVegetables: false,
+      oniony: false,
+      grainyNotes: false,
+      wort: false,
+      burntToasted: false,
+      oxidized: false,
+      acetaldehyde: false,
+      vanilla: false,
+      roughRawBitter: false,
+      musty: false,
+      astringency: false,
+      metallic: false,
+      lightStruck: false,
+      sour: false,
+      vinegary: false,
+      cheesyIsovalericAcid: false,
+    }
+    sessionStorage.setItem(
+      "tasting.detailedDescription",
+      JSON.stringify(detailedDescription),
+    )
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ session_code: "TS123" }),
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    render(<DetailedDescriptionPage />)
+    expect(screen.getByText("Citrus selected")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Lähetä" }))
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/tasting-sessions",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({
+            tasterName: "P7",
+            glass: "B",
+            appearance: { clarity: 4, beerHead: 2 },
+            flavor: {
+              maltiness: 3,
+              hopAroma: 7,
+              richness: 8,
+              fruitiness: 6,
+              sweetness: 5,
+              bitterness: 9,
+            },
+            overall: { overallTasting: 5 },
+            detailedDescription,
+          }),
+        }),
+      )
+    })
+    expect(await screen.findByText("Tasting session TS123 saved.")).toBeTruthy()
+    expect(sessionStorage.getItem("tasting.tasterName")).toBeNull()
   })
 })

@@ -23,14 +23,14 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 2rem;
   width: min(90%, 800px);
 }
 
 .title {
   color: black;
   font-size: clamp(2rem, 5vw, 4rem);
-  margin-bottom: 1rem;
+  margin-bottom: 0.25rem;
   font-weight: 700;
 }
 
@@ -46,6 +46,8 @@ textarea {
   font-size: clamp(1rem, 2.5vw, 1.5rem);
   font-weight: 400;
   text-align: center;
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 .resultDiv {
@@ -124,4 +126,42 @@ textarea {
   flex: 0 1 auto;
   min-width: 150px;
   margin-top: 1.5rem;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.checkbox-card {
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.checkbox-card--checked {
+  border-color: #959595;
+  background-color: #00000014;
+}
+
+.subtitle-other {
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
 }

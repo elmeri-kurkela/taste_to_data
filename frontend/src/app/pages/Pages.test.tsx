@@ -135,6 +135,9 @@ describe("tasting form pages", () => {
     render(<AppearancePage />)
     expect(screen.getByText("Kirkkaus")).toBeTruthy()
 
+    fireEvent.click(screen.getAllByRole("button", { name: "4" })[0])
+    fireEvent.click(screen.getAllByRole("button", { name: "2" })[1])
+
     const assign = installLocationSpy()
     fireEvent.click(screen.getByRole("button", { name: "Takaisin" }))
     fireEvent.click(screen.getByRole("button", { name: "Seuraava" }))
@@ -143,6 +146,20 @@ describe("tasting form pages", () => {
       ["/tasterinformation"],
       ["/flavordescription"],
     ])
+    expect(sessionStorage.getItem("tasting.clarity")).toBe("4")
+    expect(sessionStorage.getItem("tasting.foam")).toBe("2")
+  })
+
+  it("restores saved appearance ratings", () => {
+    sessionStorage.setItem("tasting.clarity", "5")
+    sessionStorage.setItem("tasting.foam", "3")
+
+    render(<AppearancePage />)
+
+    expect(screen.getAllByRole("button", { name: "5" })[0].getAttribute("aria-pressed"))
+      .toBe("true")
+    expect(screen.getAllByRole("button", { name: "3" })[1].getAttribute("aria-pressed"))
+      .toBe("true")
   })
 
   it("renders flavor description and navigates in both directions", () => {

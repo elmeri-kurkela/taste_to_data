@@ -6,13 +6,24 @@ import "../styles/App.css";
 const scale = ["1", "2", "3", "4", "5"] as const;
 
 export const AppearancePage = () => {
-  const [clarity, setClarity] = useState("1");
-  const [foam, setFoam] = useState("1");
+  const [clarity, setClarity] = useState(
+    () => sessionStorage.getItem("tasting.clarity") ?? "1",
+  );
+  const [foam, setFoam] = useState(
+    () => sessionStorage.getItem("tasting.foam") ?? "1",
+  );
+
+  const saveAppearance = () => {
+    sessionStorage.setItem("tasting.clarity", clarity);
+    sessionStorage.setItem("tasting.foam", foam);
+  };
 
   const handleNext = () => {
+    saveAppearance();
     window.location.assign("/flavordescription");
   };
   const handlePrevious = () => {
+    saveAppearance();
     window.location.assign("/tasterinformation");
   };
 

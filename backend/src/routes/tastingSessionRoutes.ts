@@ -14,6 +14,12 @@ router.get("/", requireAuth, async (_req, res) => {
   res.json(tastingSessions);
 });
 
+router.get("/", async (_req, res) => {
+  const tastingSessions = await getTastingSessions()
+
+  res.json(tastingSessions)
+})
+
 router.post("/", async (req, res) => {
   // Validate and sanitize at the API boundary because clients cannot be trusted.
   const validation = sanitizeAndValidateTastingSession(req.body);

@@ -1,0 +1,43 @@
+import { CustomButton } from "../ui/CustomButton";
+import { useState } from "react";
+import RadioSelector from "../ui/RadioSelector";
+import "../styles/App.css";
+
+const scale = ["1", "2", "3", "4", "5"] as const;
+
+export const AppearancePage = () => {
+  const [clarity, setClarity] = useState("1");
+  const [foam, setFoam] = useState("1");
+
+  const handleNext = () => {
+    window.location.assign("/flavordescription");
+  };
+  const handlePrevious = () => {
+    window.location.assign("/tasterinformation");
+  };
+
+  return (
+    <div className="page">
+      <h1 className="title">Ulkonäkö</h1>
+      <div className="components">
+        <div className="form-container">
+          <p className="subtitle">Kirkkaus</p>
+          <p className="subtitle-small">1 = samea, 5 = kirkas</p>
+          <RadioSelector
+            options={scale}
+            value={clarity}
+            onChange={setClarity}
+          />
+        </div>
+        <div className="form-container">
+          <h2 className="subtitle">Vaahtokukka</h2>
+          <RadioSelector options={scale} value={foam} onChange={setFoam} />
+        </div>
+        <div className="button-container">
+          <CustomButton text="Takaisin" onClick={handlePrevious} />
+          <CustomButton text="Seuraava" onClick={handleNext} />
+        </div>
+      </div>
+    </div>
+  );
+};

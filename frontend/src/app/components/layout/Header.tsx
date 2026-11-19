@@ -49,12 +49,14 @@ export const Header = () => {
       <Link to="/">
         <img src={Logo} className="Logo" alt="Brewery logo" />
       </Link>
-      {!isChecking &&
-        (isAuthenticated ? (
-          <CustomButton text="Kirjaudu ulos" onClick={onLogoutClick} />
-        ) : (
-          <CustomButton text="Kirjaudu" onClick={() => navigate("/login")} />
-        ))}
+      <Box>
+        {!isChecking &&
+          (isAuthenticated ? (
+            <CustomButton text="Kirjaudu ulos" onClick={onLogoutClick} />
+          ) : (
+            <CustomButton text="Kirjaudu" onClick={() => navigate("/login")} />
+          ))}
+      </Box>
     </Box>
   );
 };

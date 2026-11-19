@@ -1,4 +1,4 @@
-import { Input, Stack } from "@chakra-ui/react";
+import { Input, Stack, Container } from "@chakra-ui/react";
 import { CustomButton } from "../ui/CustomButton";
 import "../styles/App.css";
 import { useState } from "react";
@@ -45,19 +45,22 @@ export const LoginPage = () => {
             void handleLogin();
           }}
         >
-          <Stack align="center">
-            <Input
-              type="password"
-              placeholder="Password"
-              width="auto"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
+          <Container bg="#ececec" borderRadius="20px" padding="25px">
+            <Stack align="center">
+              <Input
+                bg="white"
+                type="password"
+                placeholder="Password"
+                width="auto"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
 
-            {error && <p role="alert">{error}</p>}
+              {error && <p role="alert">{error}</p>}
 
-            <CustomButton text="Kirjaudu" type="submit" />
-          </Stack>
+              <CustomButton text="Kirjaudu Sisään" type="submit" />
+            </Stack>
+          </Container>
         </form>
       </div>
     </>

@@ -3,12 +3,11 @@
 import { cleanup, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { RadioSelectorList } from "./RadioSelectorList"
 import {
   initialRadioValues,
-  RadioSelectorList,
   type RadioValues,
-} from "./RadioSelectorList"
-
+} from "./RadioSelectorList.constants"
 vi.mock("./RadioSelector", () => ({
   default: ({
     options,

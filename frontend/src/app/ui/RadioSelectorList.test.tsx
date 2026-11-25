@@ -62,7 +62,7 @@ describe("RadioSelectorList", () => {
       "true",
     )
 
-    const maltiness = within(getField("Maltiness"))
+    const maltiness = within(getField("Maltaisuus"))
     expect(maltiness.getAllByRole("radio")).toHaveLength(10)
     expect(maltiness.getByRole("radio", { name: "10" })).toBeTruthy()
   })
@@ -75,7 +75,7 @@ describe("RadioSelectorList", () => {
 
     await userEvent
       .setup()
-      .click(within(getField("Maltiness")).getByRole("radio", { name: "10" }))
+      .click(within(getField("Maltaisuus")).getByRole("radio", { name: "10" }))
 
     const updatedValues = { ...initialRadioValues, maltiness: "10" }
     expect(onChange).toHaveBeenCalledWith(updatedValues)
@@ -84,7 +84,7 @@ describe("RadioSelectorList", () => {
       <RadioSelectorList values={updatedValues} onChange={onChange} />,
     )
     expect(
-      within(getField("Maltiness"))
+      within(getField("Maltaisuus"))
         .getByRole("radio", { name: "10" })
         .getAttribute("aria-checked"),
     ).toBe("true")
@@ -110,7 +110,7 @@ describe("RadioSelectorList", () => {
     expect(screen.queryByText("Glass")).toBeNull()
     expect(screen.queryByText("Clarity")).toBeNull()
     expect(screen.queryByText("Foam")).toBeNull()
-    expect(screen.getByText("Maltiness")).toBeTruthy()
-    expect(screen.getByText("Bitterness")).toBeTruthy()
+    expect(screen.getByText("Maltaisuus")).toBeTruthy()
+    expect(screen.getByText("Katkeruus")).toBeTruthy()
   })
 })

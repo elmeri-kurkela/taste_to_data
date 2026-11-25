@@ -118,3 +118,38 @@ export async function saveTastingSession(input: CreateTastingSessionInput) {
     },
   })
 }
+
+export async function getTastingSessions() {
+  return prisma.tASTING_SESSION.findMany({
+    orderBy: [{ date_record: "desc" }, { session_id: "desc" }],
+    select: {
+      session_id: true,
+      session_code: true,
+      taster_name: true,
+      glass: true,
+      date_record: true,
+      appearance: {
+        select: {
+          clarity: true,
+          beer_head: true,
+        },
+      },
+      flavor: {
+        select: {
+          maltiness: true,
+          hop_aroma: true,
+          richness: true,
+          fruitiness: true,
+          sweetness: true,
+          bitterness: true,
+        },
+      },
+      overall: {
+        select: {
+          overall_tasting: true,
+        },
+      },
+      detailed_des: true,
+    },
+  })
+}

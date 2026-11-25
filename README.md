@@ -61,6 +61,8 @@ values in `docker-compose.yml` and `DATABASE_URL` consistent.
 
 ### Start PostgreSQL with Docker
 
+NOTE: You have to have WSL installed to run docker on windows: https://learn.microsoft.com/fi-fi/windows/wsl/about
+
 From the repository root:
 
 ```bash
@@ -144,6 +146,18 @@ database data as well, run:
 docker compose down -v
 ```
 
+## Production with Docker Compose
+
+The production container serves the built frontend and Express API from one origin. PostgreSQL runs as a separate Compose service with persistent storage. Compose runs committed Prisma migrations before starting the app.
+
+1. Copy `.env.example` to `.env` and replace the example password. Keep `POSTGRES_PASSWORD` and the password in `DATABASE_URL` in sync. If the password contains URL-reserved characters, percent-encode it in `DATABASE_URL`.
+2. Build and start the services with `docker compose up --build -d`.
+3. Open `http://localhost:3000` (or the configured `APP_PORT`). The results page is served at `/results`.
+
+The database port is bound to localhost for local administration. For a managed PostgreSQL database, point `DATABASE_URL` at that database and adapt the Compose setup to omit the local `postgres` service dependency. Back up the `postgres_data` volume regularly.
+
+To stop the services without deleting database data, run `docker compose down`. Removing the volume requires an explicit `docker compose down -v`.
+
 ## Project Overview
 
 The frontend is a React + TypeScript application built with Vite. The backend
@@ -213,15 +227,15 @@ export default defineConfig([
       // other options...
     },
   },
-]);
+])
 ```
 
 You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js
 // eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+import reactX from "eslint-plugin-react-x"
+import reactDom from "eslint-plugin-react-dom"
 
 export default defineConfig([
   globalIgnores(["dist"]),
@@ -242,5 +256,5 @@ export default defineConfig([
       // other options...
     },
   },
-]);
+])
 ```

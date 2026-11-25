@@ -1,27 +1,27 @@
-import { Layout } from "./components/layout/Layout";
-import { TastingForm } from "./features/tasting/TastingForm";
-import { ResultsPage } from "./pages/Results";
-import CupIdentification from "./pages/CupIdentification";
-import "./styles/App.css";
+import { Navigate, Route, Routes } from "react-router-dom"
+import { Layout } from "./components/layout/Layout"
+import { AppearancePage } from "./pages/Appearance"
+import { DetailedDescriptionPage } from "./pages/DetailedDescription"
+import { FlavorDescriptionPage } from "./pages/FlavorDescription"
+import { LoginPage } from "./pages/login"
+import { ResultsPage } from "./pages/Results"
+import { TasterInformationPage } from "./pages/TasterInformation"
+import "./styles/App.css"
 
 function App() {
-  const isCupIdentificationPage =
-    window.location.pathname === "/CupIdentification";
-
-  // Results is currently selected by path until route handling is introduced.
-  const isResultsPage = window.location.pathname === "/results";
-
   return (
     <Layout>
-      {isResultsPage ? (
-        <ResultsPage />
-      ) : isCupIdentificationPage ? (
-        <CupIdentification />
-      ) : (
-        <TastingForm />
-      )}
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/results" element={<ResultsPage />} />
+        <Route path="/tasterinformation" element={<TasterInformationPage />} />
+        <Route path="/appearance" element={<AppearancePage />} />
+        <Route path="/flavordescription" element={<FlavorDescriptionPage />} />
+        <Route path="/detaileddescription" element={<DetailedDescriptionPage />} />
+        <Route path="*" element={<Navigate to="/tasterinformation" replace />} />
+      </Routes>
     </Layout>
-  );
+  )
 }
 
 export default App;

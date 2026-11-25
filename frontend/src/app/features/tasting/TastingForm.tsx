@@ -1,53 +1,46 @@
-import { useState } from "react"
-import { CustomButton } from "../../ui/CustomButton"
-import RadioSelector from "../../ui/RadioSelector"
-import { TextField } from "../../ui/TextField"
+import { useRef, useState } from "react";
 import "../../styles/App.css";
-import { CheckboxList } from "./CheckboxList"
-import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues"
-
+import { CustomButton } from "../../ui/CustomButton";
+import { TextField } from "../../ui/TextField";
+import { CheckboxList } from "./CheckboxList";
+import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues";
+import { RadioSelectorList } from "../../ui/RadioSelectorList";
+import {
+  initialRadioValues,
+  type RadioValues,
+} from "../../ui/RadioSelectorList.constants";
 //Let me cook T. Jasper
 export const TastingForm = () => {
-  const date = new Date().toLocaleDateString("fi-FI")
+  const date = new Date().toLocaleDateString("fi-FI");
 
-  const [tasterName, setTasterName] = useState("")
-  const appearanceValues = ["1", "2", "3", "4", "5"]
-  const [clarity, setClarity] = useState("1")
-  const [foam, setFoam] = useState("1")
+  const [tasterName, setTasterName] = useState("");
+  const [radioValues, setRadioValues] =
+    useState<RadioValues>(initialRadioValues);
 
-  const glassValues = [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I",
-    "J",
-    "K",
-    "L",
-  ]
-  const [glass, setGlass] = useState("A")
-
-  const values = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
-  const [maltiness, setMaltiness] = useState("1")
-  const [hopAroma, setHopAroma] = useState("1")
-  const [body, setBody] = useState("1")
-  const [fruitiness, setFruitiness] = useState("1")
-  const [sweetness, setSweetness] = useState("1")
-  const [bitterness, setBitterness] = useState("1")
   const [detailedDescription, setDetailedDescription] =
-    useState<CheckboxValues>(initialCheckboxValues)
-  const [submitMessage, setSubmitMessage] = useState("")
+    useState<CheckboxValues>(initialCheckboxValues);
+  const [submitMessage, setSubmitMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInProgress = useRef(false);
+
+  // Function for validating tasterID / Accepts only values between P1 - P99
+  const isValidTasterId = (value: string) => /^P(?:[1-9]|[1-9]\d)$/.test(value);
 
   const submitTasting = async () => {
-    // The browser check improves feedback, but the backend validates again.
-    if (!tasterName.trim()) {
-      setSubmitMessage("Enter your taster ID before submitting.")
-      return
+    if (submissionInProgress.current) {
+      return;
     }
+
+    // The browser check improves feedback, but the backend validates again.
+    const normalizedTasterId = tasterName.trim().toUpperCase();
+
+    if (!isValidTasterId(normalizedTasterId)) {
+      setSubmitMessage("Taster ID must be P1 - P99.");
+      return;
+    }
+
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
 
     try {
       // Vite proxies this relative API path to the backend in development.
@@ -57,43 +50,77 @@ export const TastingForm = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          tasterName: tasterName.trim(),
-          glass,
+          tasterName: normalizedTasterId,
+          glass: radioValues.glass,
           appearance: {
-            clarity: Number(clarity),
-            beerHead: Number(foam),
+            clarity: Number(radioValues.clarity),
+            beerHead: Number(radioValues.foam),
           },
           // Radio controls keep strings for display; the API expects numbers.
           flavor: {
-            maltiness: Number(maltiness),
-            hopAroma: Number(hopAroma),
-            richness: Number(body),
-            fruitiness: Number(fruitiness),
-            sweetness: Number(sweetness),
-            bitterness: Number(bitterness),
+            maltiness: Number(radioValues.maltiness),
+            hopAroma: Number(radioValues.hopAroma),
+            richness: Number(radioValues.body),
+            fruitiness: Number(radioValues.fruitiness),
+            sweetness: Number(radioValues.sweetness),
+            bitterness: Number(radioValues.bitterness),
           },
           detailedDescription,
         }),
-      })
+      });
 
       if (!response.ok) {
-        const errorBody: { message?: string } = await response.json()
-        throw new Error(
-          errorBody.message ?? "The tasting session could not be saved.",
-        )
+        let message = "The tasting session could not be saved.";
+
+        try {
+          const errorBody: { message?: unknown } = await response.json();
+          if (
+            typeof errorBody.message === "string" &&
+            errorBody.message.trim()
+          ) {
+            message = errorBody.message;
+          }
+        } catch {
+          // Keep the fallback when the response is empty or invalid JSON.
+        }
+
+        throw new Error(message);
       }
 
-      const savedSession: { session_code: string } = await response.json()
-      setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`)
+      let savedSession: unknown;
+      try {
+        savedSession = await response.json();
+      } catch {
+        throw new Error(
+          "The session may have been saved, but the server returned an invalid response.",
+        );
+      }
+
+      if (
+        typeof savedSession !== "object" ||
+        savedSession === null ||
+        !("session_code" in savedSession) ||
+        typeof savedSession.session_code !== "string" ||
+        !savedSession.session_code.trim()
+      ) {
+        throw new Error(
+          "The session may have been saved, but the server returned an invalid session code.",
+        );
+      }
+
+      setSubmitMessage(`Tasting session ${savedSession.session_code} saved.`);
     } catch (error) {
-      console.error(error)
+      console.error(error);
       setSubmitMessage(
         error instanceof Error
           ? error.message
           : "Could not save the tasting session. Please try again.",
-      )
+      );
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <div className="page">
@@ -105,81 +132,19 @@ export const TastingForm = () => {
             text="Taster ID"
             placeholder="Enter your taster ID"
             value={tasterName}
-            onChange={setTasterName}
-          />
-          <p>Glass</p>
-          <RadioSelector
-            options={glassValues}
-            value={glass}
-            onChange={setGlass}
+            onChange={(value) => setTasterName(value.toUpperCase())}
           />
         </div>
-        <div className="form-container">
-          <p>Clarity</p>
-          <RadioSelector
-            options={appearanceValues}
-            value={clarity}
-            onChange={setClarity}
-          />
-        </div>
-        <div className="form-container">
-          <p>Foam</p>
-          <RadioSelector
-            options={appearanceValues}
-            value={foam}
-            onChange={setFoam}
-          />
-        </div>
-        <div className="form-container">
-          <p>Maltiness</p>
-          <RadioSelector
-            options={values}
-            value={maltiness}
-            onChange={setMaltiness}
-          />
-        </div>
-        <div className="form-container">
-          <p>Hop Aroma</p>
-          <RadioSelector
-            options={values}
-            value={hopAroma}
-            onChange={setHopAroma}
-          />
-        </div>
-        <div className="form-container">
-          <p>Body</p>
-          <RadioSelector options={values} value={body} onChange={setBody} />
-        </div>
-        <div className="form-container">
-          <p>Fruitiness</p>
-          <RadioSelector
-            options={values}
-            value={fruitiness}
-            onChange={setFruitiness}
-          />
-        </div>
-        <div className="form-container">
-          <p>Sweetness</p>
-          <RadioSelector
-            options={values}
-            value={sweetness}
-            onChange={setSweetness}
-          />
-        </div>
-        <div className="form-container">
-          <p>Bitterness</p>
-          <RadioSelector
-            options={values}
-            value={bitterness}
-            onChange={setBitterness}
-          />
-        </div>
+        <RadioSelectorList values={radioValues} onChange={setRadioValues} />
         <p>Detailed description</p>
         <CheckboxList onChange={setDetailedDescription} />
         {/* Other, what? -field needed here*/}
-        <CustomButton text="Submit" onClick={() => void submitTasting()} />
+        <CustomButton
+          text={isSubmitting ? "Saving..." : "Submit"}
+          onClick={() => void submitTasting()}
+        />
         {submitMessage && <p role="status">{submitMessage}</p>}
       </div>
     </div>
-  )
-}
+  );
+};

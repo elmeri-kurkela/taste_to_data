@@ -1,7 +1,13 @@
-import app from "./app.js";
+import app from "./app.js"
+import { logger } from "./lib/logger.js"
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const server = app.listen(PORT, () => {
+  logger.info({ port: PORT }, "Backend server listening")
+})
+
+server.on("error", (error) => {
+  logger.fatal({ err: error, port: PORT }, "Backend server failed")
+  process.exitCode = 1
+})

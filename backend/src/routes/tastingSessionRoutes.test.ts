@@ -2,6 +2,7 @@ import express from "express"
 import type { Server } from "node:http"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { errorHandler } from "../middleware/errorHandler.js"
+import { tastingSessionLimiter } from "../middleware/tastingSessionLimiter.js"
 import { saveTastingSession } from "../services/tastingSessionService.js"
 import tastingSessionRoutes from "./tastingSessionRoutes.js"
 
@@ -95,7 +96,8 @@ afterAll(async () => {
   }
 })
 
-beforeEach(() => {
+beforeEach(async () => {
+  await tastingSessionLimiter.resetKey("127.0.0.1")
   vi.mocked(saveTastingSession).mockReset()
 })
 
@@ -108,6 +110,27 @@ async function postSession(body: unknown) {
 }
 
 describe("tasting-session route", () => {
+  it("rate limits submissions without limiting results reads", async () => {
+    vi.mocked(saveTastingSession).mockResolvedValue({
+      session_id: 42,
+      session_code: "11112026",
+    } as never)
+
+    const firstSubmission = await postSession(makeValidBody())
+    const secondSubmission = await postSession(makeValidBody())
+    const resultsRequest = await fetch(baseUrl)
+
+    expect(firstSubmission.status).toBe(201)
+    expect(secondSubmission.status).toBe(429)
+    expect(await secondSubmission.json()).toEqual({
+      message: "Too many tasting submissions. Please try again later.",
+    })
+    // The route requires authentication, so 401 confirms the GET reached it
+    // instead of being rejected by the tasting-submission rate limit.
+    expect(resultsRequest.status).toBe(401)
+    expect(saveTastingSession).toHaveBeenCalledOnce()
+  })
+
   it("returns 400 for invalid input without calling the persistence service", async () => {
     const body = makeValidBody()
     const flavor = body.flavor as Record<string, unknown>

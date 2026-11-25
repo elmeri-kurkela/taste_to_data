@@ -3,7 +3,6 @@ import cookieParser from "cookie-parser";
 import { prisma } from "./lib/prisma.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/requestLogger.js";
-import { tastingSessionLimiter } from "./middleware/tastingSessionLimiter.js";
 import tastingSessionRoutes from "./routes/tastingSessionRoutes.js";
 import authRouter from "./routes/auth.js";
 
@@ -13,8 +12,6 @@ app.use(requestLogger);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRouter);
-app.use("/api/tasting-sessions", tastingSessionLimiter);
-
 app.use("/api/tasting-sessions", tastingSessionRoutes);
 
 app.get("/api/health", async (_req, res) => {

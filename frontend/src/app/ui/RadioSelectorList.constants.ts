@@ -12,12 +12,12 @@ export const fields = [
   { key: "glass", label: "Glass", options: glasses },
   { key: "clarity", label: "Clarity", options: appearance },
   { key: "foam", label: "Foam", options: appearance },
-  { key: "maltiness", label: "Maltiness", options: scale },
-  { key: "hopAroma", label: "Hop Aroma", options: scale },
-  { key: "body", label: "Body", options: scale },
-  { key: "fruitiness", label: "Fruitiness", options: scale },
-  { key: "sweetness", label: "Sweetness", options: scale },
-  { key: "bitterness", label: "Bitterness", options: scale },
+  { key: "maltiness", label: "Maltaisuus", options: scale },
+  { key: "hopAroma", label: "Humalan aromi", options: scale },
+  { key: "body", label: "Täyteläisyys", options: scale },
+  { key: "fruitiness", label: "Hedelmäisyys", options: scale },
+  { key: "sweetness", label: "Makeus", options: scale },
+  { key: "bitterness", label: "Katkeruus", options: scale },
 ] as const;
 
 export type RadioValues = Record<

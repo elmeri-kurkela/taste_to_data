@@ -47,7 +47,7 @@ export const FlavorDescriptionPage = () => {
   };
   return (
     <div className="page">
-      <p className="title">Flavorin kuvaus</p>
+      <p className="title">Maun kuvaus</p>
       <p className="subtitle-small">1 - 10</p>
       <div className="components">
         <RadioSelectorList

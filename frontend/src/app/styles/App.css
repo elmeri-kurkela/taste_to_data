@@ -63,6 +63,9 @@ textarea {
   justify-content: center;
   gap: 0.75rem;
   margin: 1rem 0;
+  background-color: #ececec;
+  padding: 20px;
+  border-radius: 20px;
 }
 
 .results-page {
@@ -83,9 +86,10 @@ textarea {
 
 .radar-container {
   width: 100%;
-  max-width: 500px;
-  height: 500px;
-  margin: 0 auto;
+  max-width: 900px;
+  height: 600px;
+  /*margin: 0 auto;*/
+  margin-bottom: 20px;
 }
 
 /*Radio selector*/
@@ -94,7 +98,7 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  max-width: 100%
+  max-width: 100%;
 }
 
 @media (max-width: 600px) {
@@ -123,8 +127,6 @@ textarea {
   }
 }
 
-
-
 .form-container {
   box-sizing: border-box;
   width: 100%;
@@ -134,7 +136,6 @@ textarea {
   border-radius: 20px;
   text-align: center;
 }
-
 
 /* Main application layout */
 .app-layout {

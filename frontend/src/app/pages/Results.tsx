@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Box, Select, Input, Button } from "@chakra-ui/react";
+import { ChartContainer } from "../ui/ChartContainer";
 import TastingBarChart from "../components/BarChart";
 import FlavourPieChart from "../components/PieChart";
 import SpiderChart from "../components/RadarChart";
@@ -107,44 +109,58 @@ export const ResultsPage = () => {
       )}
       {results.status === "ready" && (
         <>
-          <div className="results-filter">
+          <Box className="results-filter">
             <label htmlFor="tasting-date">Maistelun päivämäärä</label>
-            <input
+            <Input
               type="date"
               id="tasting-date"
               value={selectedDate}
               min={availableDates.at(-1)}
               max={availableDates[0]}
               onChange={(event) => setSelectedDate(event.target.value)}
+              borderColor="#c8c8c8"
             />
-            <button
+            <Button
               type="button"
               onClick={() => setSelectedDate("")}
               disabled={!selectedDate}
+              flexShrink={0}
+              width="auto"
+              fontWeight="normal"
+              variant="outline"
+              borderColor="#c8c8c8"
             >
               Kaikki päivämäärät
-            </button>
-            <label htmlFor="tasting-glass">Lasi</label>
-            <select
+            </Button>
+            <Select
               id="tasting-glass"
               value={selectedGlass}
               onChange={(event) => setSelectedGlass(event.target.value)}
+              borderColor="#c8c8c8"
             >
-              <option value="">Kaikki lasit</option>
+              <option value="">Kaikki tuotteet</option>
               {availableGlasses.map((glass) => (
                 <option key={glass} value={glass}>
                   Glass {glass}
                 </option>
               ))}
-            </select>
-          </div>
+            </Select>
+          </Box>
           {visibleSessions.length === 0 ? (
             <p role="status">Ei maistelukertoja näillä suodattimilla.</p>
           ) : (
             <>
-              <SpiderChart sessions={visibleSessions} />
-              <FlavourPieChart sessions={visibleSessions} />
-              <TastingBarChart sessions={visibleSessions} />
+              <ChartContainer text="Maun Kuvaus">
+                <SpiderChart sessions={visibleSessions} />
+              </ChartContainer>
+
+              <ChartContainer text="Tarkentava Kuvaus">
+                <FlavourPieChart sessions={visibleSessions} />
+              </ChartContainer>
+
+              <ChartContainer text="Ulkonäkö">
+                <TastingBarChart sessions={visibleSessions} />
+              </ChartContainer>
             </>
           )}
         </>

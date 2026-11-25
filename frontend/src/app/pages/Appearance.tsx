@@ -37,12 +37,22 @@ export const AppearancePage = () => {
           <RadioSelector
             options={scale}
             value={clarity}
-            onChange={setClarity}
+            onChange={(value) => {
+              setClarity(value);
+              sessionStorage.setItem("tasting.clarity", value);
+            }}
           />
         </div>
         <div className="form-container">
           <h2 className="subtitle">Vaahtokukka</h2>
-          <RadioSelector options={scale} value={foam} onChange={setFoam} />
+          <RadioSelector
+            options={scale}
+            value={foam}
+            onChange={(value) => {
+              setFoam(value);
+              sessionStorage.setItem("tasting.foam", value);
+            }}
+          />
         </div>
         <div className="button-container">
           <CustomButton text="Takaisin" onClick={handlePrevious} />

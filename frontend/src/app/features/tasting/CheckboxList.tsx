@@ -4,6 +4,7 @@ import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues";
 
 type CheckboxListProps = {
   onChange?: (values: CheckboxValues) => void;
+  initialValues?: CheckboxValues;
 };
 
 const options: { key: keyof CheckboxValues; text: string }[] = [
@@ -38,9 +39,12 @@ const options: { key: keyof CheckboxValues; text: string }[] = [
   { key: "vinegary", text: "Etikkamainen" },
   { key: "cheesyIsovalericAcid", text: "Juustomainen, isovaleriaanahappo" },
 ];
-export const CheckboxList = ({ onChange }: CheckboxListProps) => {
+export const CheckboxList = ({
+  onChange,
+  initialValues = initialCheckboxValues,
+}: CheckboxListProps) => {
   const [isChecked, setIsChecked] = useState<CheckboxValues>(
-    initialCheckboxValues,
+    initialValues,
   );
 
   // Lift the complete checkbox object to TastingForm for API submission.

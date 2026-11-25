@@ -23,11 +23,23 @@ const glasses = [
 export const TasterInformationPage = () => {
   const date = new Date().toLocaleDateString("fi-FI");
 
-  const [tasterName, setTasterName] = useState("");
-  const [glass, setGlass] = useState<string>(glasses[0]);
+  const [tasterName, setTasterName] = useState(
+    () => sessionStorage.getItem("tasting.tasterName") ?? "",
+  );
+  const [glass, setGlass] = useState(
+    () => sessionStorage.getItem("tasting.glass") ?? glasses[0],
+  );
+  const [error, setError] = useState("");
 
   const handleNext = () => {
-    // to next page
+    const normalizedName = tasterName.trim().toUpperCase();
+    if (!/^P(?:[1-9]|[1-9]\d)$/.test(normalizedName)) {
+      setError("Taster ID must be P1 - P99.");
+      return;
+    }
+    sessionStorage.setItem("tasting.tasterName", normalizedName);
+    sessionStorage.setItem("tasting.glass", glass);
+    window.location.assign("/appearance");
   };
 
   return (
@@ -40,13 +52,26 @@ export const TasterInformationPage = () => {
             text="Maistaja"
             placeholder="P1-P99"
             value={tasterName}
-            onChange={(value) => setTasterName(value.toUpperCase())}
+            onChange={(value) => {
+              const normalized = value.toUpperCase();
+              setTasterName(normalized);
+              sessionStorage.setItem("tasting.tasterName", normalized);
+              setError("");
+            }}
           />
         </div>
         <div className="form-container">
           <p className="subtitle">Lasi</p>
-          <RadioSelector options={glasses} value={glass} onChange={setGlass} />
+          <RadioSelector
+            options={glasses}
+            value={glass}
+            onChange={(value) => {
+              setGlass(value);
+              sessionStorage.setItem("tasting.glass", value);
+            }}
+          />
         </div>
+        {error && <p role="alert">{error}</p>}
         <CustomButton text="Seuraava" onClick={handleNext} />
       </div>
     </div>

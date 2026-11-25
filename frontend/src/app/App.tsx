@@ -1,5 +1,4 @@
 import { Layout } from "./components/layout/Layout";
-import { TastingForm } from "./features/tasting/TastingForm";
 import { ResultsPage } from "./pages/Results";
 import "./styles/App.css";
 import { TasterInformationPage } from "./pages/TasterInformation";
@@ -8,7 +7,6 @@ import { FlavorDescriptionPage } from "./pages/FlavorDescription";
 import { DetailedDescriptionPage } from "./pages/DetailedDescription";
 
 function App() {
-  // Results is currently selected by path until route handling is introduced.
   const path = window.location.pathname;
 
   let page;
@@ -23,7 +21,7 @@ function App() {
   } else if (path === "/detaileddescription") {
     page = <DetailedDescriptionPage />;
   } else {
-    page = <TastingForm />;
+    page = <TasterInformationPage />;
   }
 
   return <Layout>{page}</Layout>;

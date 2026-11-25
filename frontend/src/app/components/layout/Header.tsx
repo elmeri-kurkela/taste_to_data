@@ -49,7 +49,9 @@ export const Header = () => {
       <Link to="/">
         <img src={Logo} className="Logo" alt="Brewery logo" />
       </Link>
-      <Box>
+
+      <Box gap="10px" display="flex">
+        <CustomButton text="Tulokset" onClick={() => navigate("/results")} />
         {!isChecking &&
           (isAuthenticated ? (
             <>

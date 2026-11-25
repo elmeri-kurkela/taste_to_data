@@ -1,8 +1,10 @@
 import {
   RadioSelectorList,
+} from "../ui/RadioSelectorList";
+import {
   initialRadioValues,
   type RadioValues,
-} from "../ui/RadioSelectorList";
+} from "../ui/RadioSelectorList.constants";
 import { CustomButton } from "../ui/CustomButton";
 import { useState } from "react";
 import "../styles/App.css";

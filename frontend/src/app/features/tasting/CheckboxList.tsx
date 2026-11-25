@@ -27,7 +27,7 @@ const options: { key: keyof CheckboxValues; text: string }[] = [
   { key: "wort", text: "Vierre" },
   { key: "burntToasted", text: "Palanut, paahtunut" },
   { key: "oxidized", text: "Hapettunut (paperi, leipä, hunaja, sherry)" },
-  { key: "citrus", text: "Sitrus" },
+  { key: "citrus", text: "Citrus" },
   { key: "acetaldehyde", text: "Asetaldehydi" },
   { key: "vanilla", text: "Vanilijainen" },
   { key: "roughRawBitter", text: "Karkea, raaka, kitkerä" },

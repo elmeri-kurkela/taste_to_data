@@ -21,10 +21,17 @@ export const CheckboxComponent = ({
       flexDirection="row-reverse"
       sx={{
         ".chakra-checkbox__control": {
-          backgroundColor: "card", // needs to be changed??
-          borderColor: "card", // needs to be changed??
+          backgroundColor: "card",
+          borderColor: "card",
           width: "20px",
           height: "20px",
+          flexShrink: 0,
+        },
+        ".chakra-checkbox__label": {
+          flex: 1,
+          textAlign: "left",
+          marginInlineStart: 0,
+          marginInlineEnd: "0.5rem",
         },
       }}
     >

@@ -1,30 +1,27 @@
+import { Navigate, Route, Routes } from "react-router-dom"
 import { Layout } from "./components/layout/Layout"
 import { AppearancePage } from "./pages/Appearance"
 import { DetailedDescriptionPage } from "./pages/DetailedDescription"
 import { FlavorDescriptionPage } from "./pages/FlavorDescription"
+import { LoginPage } from "./pages/login"
 import { ResultsPage } from "./pages/Results"
 import { TasterInformationPage } from "./pages/TasterInformation"
 import "./styles/App.css"
 
 function App() {
-  const path = window.location.pathname
-
-  let page
-  if (path === "/results") {
-    page = <ResultsPage />
-  } else if (path === "/tasterinformation") {
-    page = <TasterInformationPage />
-  } else if (path === "/appearance") {
-    page = <AppearancePage />
-  } else if (path === "/flavordescription") {
-    page = <FlavorDescriptionPage />
-  } else if (path === "/detaileddescription") {
-    page = <DetailedDescriptionPage />
-  } else {
-    page = <TasterInformationPage />
-  }
-
-  return <Layout>{page}</Layout>
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/results" element={<ResultsPage />} />
+        <Route path="/tasterinformation" element={<TasterInformationPage />} />
+        <Route path="/appearance" element={<AppearancePage />} />
+        <Route path="/flavordescription" element={<FlavorDescriptionPage />} />
+        <Route path="/detaileddescription" element={<DetailedDescriptionPage />} />
+        <Route path="*" element={<Navigate to="/tasterinformation" replace />} />
+      </Routes>
+    </Layout>
+  )
 }
 
 export default App

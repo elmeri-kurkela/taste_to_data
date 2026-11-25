@@ -7,6 +7,7 @@ import { FlavorDescriptionPage } from "./pages/FlavorDescription"
 import { LoginPage } from "./pages/login"
 import { ResultsPage } from "./pages/Results"
 import { TasterInformationPage } from "./pages/TasterInformation"
+import { ProtectedRoute } from "./components/ProtectedRoute"
 import "./styles/App.css"
 
 function App() {
@@ -15,7 +16,14 @@ function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/results" element={<ResultsPage />} />
-        <Route path="/cup-identification" element={<CupIdentification />} />
+        <Route
+          path="/cup-identification"
+          element={
+            <ProtectedRoute>
+              <CupIdentification />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/tasterinformation" element={<TasterInformationPage />} />
         <Route path="/appearance" element={<AppearancePage />} />
         <Route path="/flavordescription" element={<FlavorDescriptionPage />} />

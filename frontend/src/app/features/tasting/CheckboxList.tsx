@@ -27,7 +27,7 @@ const options: { key: keyof CheckboxValues; text: string }[] = [
   { key: "wort", text: "Vierre" },
   { key: "burntToasted", text: "Palanut, paahtunut" },
   { key: "oxidized", text: "Hapettunut (paperi, leipä, hunaja, sherry)" },
-  { key: "citrus", text: "Citrus" },
+  { key: "citrus", text: "Sitrus" },
   { key: "acetaldehyde", text: "Asetaldehydi" },
   { key: "vanilla", text: "Vanilijainen" },
   { key: "roughRawBitter", text: "Karkea, raaka, kitkerä" },
@@ -43,9 +43,7 @@ export const CheckboxList = ({
   onChange,
   initialValues = initialCheckboxValues,
 }: CheckboxListProps) => {
-  const [isChecked, setIsChecked] = useState<CheckboxValues>(
-    initialValues,
-  );
+  const [isChecked, setIsChecked] = useState<CheckboxValues>(initialValues);
 
   // Lift the complete checkbox object to TastingForm for API submission.
   useEffect(() => {

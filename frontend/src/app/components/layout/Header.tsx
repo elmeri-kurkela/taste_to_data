@@ -54,7 +54,13 @@ export const Header = () => {
         <CustomButton text="Tulokset" onClick={() => navigate("/results")} />
         {!isChecking &&
           (isAuthenticated ? (
-            <CustomButton text="Kirjaudu ulos" onClick={onLogoutClick} />
+            <>
+              <CustomButton
+                text="Määritä tuotteet"
+                onClick={() => navigate("/cup-identification")}
+              />
+              <CustomButton text="Kirjaudu ulos" onClick={onLogoutClick} />
+            </>
           ) : (
             <CustomButton text="Kirjaudu" onClick={() => navigate("/login")} />
           ))}

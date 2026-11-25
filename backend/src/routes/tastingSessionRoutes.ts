@@ -5,6 +5,7 @@ import {
 } from "../services/tastingSessionService.js";
 import { sanitizeAndValidateTastingSession } from "../validation/tastingSessionValidation.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { tastingSessionLimiter } from "../middleware/tastingSessionLimiter.js";
 
 const router = Router();
 
@@ -14,7 +15,7 @@ router.get("/", requireAuth, async (_req, res) => {
   res.json(tastingSessions);
 });
 
-router.post("/", async (req, res) => {
+router.post("/", tastingSessionLimiter, async (req, res) => {
   // Validate and sanitize at the API boundary because clients cannot be trusted.
   const validation = sanitizeAndValidateTastingSession(req.body);
   if (!validation.success) {

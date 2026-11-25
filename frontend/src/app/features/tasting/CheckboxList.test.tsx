@@ -49,7 +49,7 @@ describe("CheckboxList", () => {
     render(<CheckboxList onChange={onChange} />)
     const user = userEvent.setup()
 
-    await user.click(screen.getByRole("checkbox", { name: "Citrus" }))
+    await user.click(screen.getByRole("checkbox", { name: "Sitrus" }))
 
     await waitFor(() => {
       expect(onChange).toHaveBeenLastCalledWith({
@@ -58,7 +58,7 @@ describe("CheckboxList", () => {
       })
     })
     expect(
-      (screen.getByRole("checkbox", { name: "Citrus" }) as HTMLInputElement)
+      (screen.getByRole("checkbox", { name: "Sitrus" }) as HTMLInputElement)
         .checked,
     ).toBe(true)
   })

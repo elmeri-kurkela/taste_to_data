@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { MemoryRouter } from "react-router-dom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import App from "./App"
 import { ErrorBoundary } from "./components/ErrorBoundary"
@@ -35,24 +36,27 @@ vi.mock("./pages/Results", () => ({
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
-  window.history.replaceState({}, "", "/")
   vi.restoreAllMocks()
 })
 
+function renderApp(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
 describe("App", () => {
   it("shows taster information at the default path", () => {
-    window.history.replaceState({}, "", "/")
-
-    render(<App />)
+    renderApp("/")
 
     expect(screen.getByText("Taster information page")).toBeTruthy()
     expect(screen.queryByText("Results page")).toBeNull()
   })
 
   it("shows results at /results", () => {
-    window.history.replaceState({}, "", "/results")
-
-    render(<App />)
+    renderApp("/results")
 
     expect(screen.getByText("Results page")).toBeTruthy()
     expect(screen.queryByText("Taster information page")).toBeNull()
@@ -64,17 +68,13 @@ describe("App", () => {
     ["/flavordescription", "Flavor description page"],
     ["/detaileddescription", "Detailed description page"],
   ])("shows the matching page at %s", (path, pageText) => {
-    window.history.replaceState({}, "", path)
-
-    render(<App />)
+    renderApp(path)
 
     expect(screen.getByText(pageText)).toBeTruthy()
   })
 
   it("falls back to taster information for an unknown path", () => {
-    window.history.replaceState({}, "", "/unknown")
-
-    render(<App />)
+    renderApp("/unknown")
 
     expect(screen.getByText("Taster information page")).toBeTruthy()
   })

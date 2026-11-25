@@ -6,6 +6,7 @@ import FlavourPieChart from "../components/PieChart";
 import SpiderChart from "../components/RadarChart";
 import "../styles/App.css";
 import type { TastingSessionResult } from "../types/tastingSessionResult";
+import OverallScoreBarChart from "../components/OverallScoreChart";
 
 type ResultsState =
   | { status: "loading" }
@@ -161,6 +162,8 @@ export const ResultsPage = () => {
               <ChartContainer text="Ulkonäkö">
                 <TastingBarChart sessions={visibleSessions} />
               </ChartContainer>
+            
+              <OverallScoreBarChart sessions={visibleSessions} />
             </>
           )}
         </>

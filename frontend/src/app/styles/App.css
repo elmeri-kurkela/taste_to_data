@@ -23,8 +23,9 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  width: min(90%, 800px);
+  gap: 1rem;
+  width: 100%;
+  max-width: 950px;
 }
 
 .title {
@@ -90,8 +91,12 @@ textarea {
 /*Radio selector*/
 .radio-selector {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
+  max-width: 100%
 }
+
 @media (max-width: 600px) {
   .results-filter {
     flex-wrap: wrap;
@@ -101,17 +106,48 @@ textarea {
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
+  .page {
+    padding: 1rem;
+  }
+
+  .components {
+    width: 100%;
+  }
+
+  .form-container {
+    padding: 16px;
+  }
+
+  .radio-selector {
+    gap: 8px;
+  }
 }
 
+
+
 .form-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background-color: #ececec;
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+
+/* Main application layout */
+.app-layout {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  background-color: #ececec;
-  padding: 20px;
-  border-radius: 20px;
+  min-height: 100vh;
+}
+
+/* Main content */
+.app-main {
+  flex: 1;
   width: 100%;
+  min-width: 0;
 }
 
 .button-container {

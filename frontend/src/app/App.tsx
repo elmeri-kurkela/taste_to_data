@@ -1,28 +1,30 @@
-import { Routes, Route } from "react-router-dom";
-import { Layout } from "./components/layout/Layout";
-import { TastingForm } from "./features/tasting/TastingForm";
-import { ResultsPage } from "./pages/Results";
-import { LoginPage } from "./pages/login";
-import { ProtectedRoute } from "./components/ProtectedRoute";
-import "./styles/App.css";
+import { Layout } from "./components/layout/Layout"
+import { AppearancePage } from "./pages/Appearance"
+import { DetailedDescriptionPage } from "./pages/DetailedDescription"
+import { FlavorDescriptionPage } from "./pages/FlavorDescription"
+import { ResultsPage } from "./pages/Results"
+import { TasterInformationPage } from "./pages/TasterInformation"
+import "./styles/App.css"
 
 function App() {
-  return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<TastingForm />} />
-        <Route
-          path="/results"
-          element={
-            <ProtectedRoute>
-              <ResultsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/login" element={<LoginPage />} />
-      </Routes>
-    </Layout>
-  );
+  const path = window.location.pathname
+
+  let page
+  if (path === "/results") {
+    page = <ResultsPage />
+  } else if (path === "/tasterinformation") {
+    page = <TasterInformationPage />
+  } else if (path === "/appearance") {
+    page = <AppearancePage />
+  } else if (path === "/flavordescription") {
+    page = <FlavorDescriptionPage />
+  } else if (path === "/detaileddescription") {
+    page = <DetailedDescriptionPage />
+  } else {
+    page = <TasterInformationPage />
+  }
+
+  return <Layout>{page}</Layout>
 }
 
-export default App;
+export default App

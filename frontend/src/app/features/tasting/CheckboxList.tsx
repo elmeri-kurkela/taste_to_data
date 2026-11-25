@@ -1,236 +1,73 @@
-import { useEffect, useState } from "react"
-import { CheckboxComponent } from "../../ui/Checkbox"
-import {
-  initialCheckboxValues,
-  type CheckboxValues,
-} from "./checkboxValues"
+import { useEffect, useState } from "react";
+import { CheckboxComponent } from "../../ui/Checkbox";
+import { initialCheckboxValues, type CheckboxValues } from "./checkboxValues";
 
 type CheckboxListProps = {
-  onChange?: (values: CheckboxValues) => void
-}
+  onChange?: (values: CheckboxValues) => void;
+  initialValues?: CheckboxValues;
+};
 
-export const CheckboxList = ({ onChange }: CheckboxListProps) => {
+const options: { key: keyof CheckboxValues; text: string }[] = [
+  { key: "alcoholicFuselNotes", text: "Alkoholimainen, sikunamainen" },
+  { key: "solventLike", text: "Liuotinmainen" },
+  { key: "floral", text: "Kukkamainen" },
+  { key: "currantLike", text: "Herukkamainen" },
+  { key: "caramelly", text: "Karamellimainen" },
+  { key: "grassy", text: "Ruohomainen" },
+  { key: "tallowFattyAcid", text: "Talimainen, rasvahappo" },
+  { key: "diacetyl", text: "Diasetyyli" },
+  { key: "tartButyricAcid", text: "Härski, voihappo" },
+  { key: "medicinalPhenolic", text: "Lääkemäinen, fenolimainen" },
+  { key: "sewageLike", text: "Viemärimäinen (merkaptaani)" },
+  { key: "hydrogenSulfide", text: "Rikkivety" },
+  { key: "sulfurous", text: "Rikkimäinen, SO2" },
+  { key: "cookedVegetables", text: "Keitetyt vihannekset, DMS" },
+  { key: "oniony", text: "Sipulimainen" },
+  { key: "grainyNotes", text: "Viljamainen" },
+  { key: "wort", text: "Vierre" },
+  { key: "burntToasted", text: "Palanut, paahtunut" },
+  { key: "oxidized", text: "Hapettunut (paperi, leipä, hunaja, sherry)" },
+  { key: "citrus", text: "Sitrus" },
+  { key: "acetaldehyde", text: "Asetaldehydi" },
+  { key: "vanilla", text: "Vanilijainen" },
+  { key: "roughRawBitter", text: "Karkea, raaka, kitkerä" },
+  { key: "musty", text: "Tunkkainen" },
+  { key: "astringency", text: "Astringoiva" },
+  { key: "metallic", text: "Metallinen" },
+  { key: "lightStruck", text: "Valon maku" },
+  { key: "sour", text: "Hapan" },
+  { key: "vinegary", text: "Etikkamainen" },
+  { key: "cheesyIsovalericAcid", text: "Juustomainen, isovaleriaanahappo" },
+];
+export const CheckboxList = ({
+  onChange,
+  initialValues = initialCheckboxValues,
+}: CheckboxListProps) => {
   const [isChecked, setIsChecked] = useState<CheckboxValues>(
-    initialCheckboxValues,
-  )
+    initialValues,
+  );
 
   // Lift the complete checkbox object to TastingForm for API submission.
   useEffect(() => {
-    onChange?.(isChecked)
-  }, [isChecked, onChange])
+    onChange?.(isChecked);
+  }, [isChecked, onChange]);
 
   return (
-    <div>
-      <CheckboxComponent
-        text="Alcoholic, fusel notes"
-        isChecked={isChecked.alcoholicFuselNotes}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, alcoholicFuselNotes: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Solvent-like"
-        isChecked={isChecked.solventLike}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, solventLike: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Floral"
-        isChecked={isChecked.floral}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, floral: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Currant-like"
-        isChecked={isChecked.currantLike}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, currantLike: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Caramelly"
-        isChecked={isChecked.caramelly}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, caramelly: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Grassy"
-        isChecked={isChecked.grassy}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, grassy: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Tallow, fatty acid"
-        isChecked={isChecked.tallowFattyAcid}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, tallowFattyAcid: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Diacetyl"
-        isChecked={isChecked.diacetyl}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, diacetyl: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Tart, butyric acid"
-        isChecked={isChecked.tartButyricAcid}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, tartButyricAcid: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Medicinal, phenolic"
-        isChecked={isChecked.medicinalPhenolic}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, medicinalPhenolic: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Sewage-like (mercaptan)"
-        isChecked={isChecked.sewageLike}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, sewageLike: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Hydrogen sulfide"
-        isChecked={isChecked.hydrogenSulfide}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, hydrogenSulfide: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Sulfurous, SO2"
-        isChecked={isChecked.sulfurous}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, sulfurous: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Cooked vegetables, DMS"
-        isChecked={isChecked.cookedVegetables}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, cookedVegetables: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Oniony"
-        isChecked={isChecked.oniony}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, oniony: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Grainy notes"
-        isChecked={isChecked.grainyNotes}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, grainyNotes: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Wort"
-        isChecked={isChecked.wort}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, wort: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Burnt, toasted"
-        isChecked={isChecked.burntToasted}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, burntToasted: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Oxidized (paper, bread, honey, sherry)"
-        isChecked={isChecked.oxidized}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, oxidized: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Citrus"
-        isChecked={isChecked.citrus}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, citrus: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Acetaldehyde"
-        isChecked={isChecked.acetaldehyde}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, acetaldehyde: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Vanilla"
-        isChecked={isChecked.vanilla}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, vanilla: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Rough, raw, bitter"
-        isChecked={isChecked.roughRawBitter}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, roughRawBitter: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Musty"
-        isChecked={isChecked.musty}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, musty: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Astringency"
-        isChecked={isChecked.astringency}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, astringency: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Metallic"
-        isChecked={isChecked.metallic}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, metallic: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Light-struck"
-        isChecked={isChecked.lightStruck}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, lightStruck: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Sour"
-        isChecked={isChecked.sour}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, sour: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Vinegary"
-        isChecked={isChecked.vinegary}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, vinegary: checked }))
-        }
-      ></CheckboxComponent>
-      <CheckboxComponent
-        text="Cheesy, isovaleric acid"
-        isChecked={isChecked.cheesyIsovalericAcid}
-        onChange={(checked) =>
-          setIsChecked((prev) => ({ ...prev, cheesyIsovalericAcid: checked }))
-        }
-      ></CheckboxComponent>
+    <div className="checkbox-list">
+      {options.map(({ key, text }) => (
+        <div
+          key={key}
+          className={`checkbox-card ${isChecked[key] ? "checkbox-card--checked" : ""}`}
+        >
+          <CheckboxComponent
+            text={text}
+            isChecked={isChecked[key]}
+            onChange={(checked) =>
+              setIsChecked((prev) => ({ ...prev, [key]: checked }))
+            }
+          />
+        </div>
+      ))}
     </div>
-  )
-}
+  );
+};

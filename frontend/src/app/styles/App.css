@@ -1,3 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --font-main: "DM Sans", system-ui, sans-serif;
+}
+body {
+  font-family: var(--font-main);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
 .page {
   display: flex;
   flex-direction: column;
@@ -9,13 +23,31 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  width: 50%;
+  gap: 2rem;
+  width: min(90%, 800px);
 }
 
 .title {
   color: black;
   font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: "black";
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+.subtitle-small {
+  color: "black";
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 .resultDiv {
@@ -69,15 +101,67 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
-  .components {
-    width: 80%;
-  }
 }
 
 .form-container {
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   background-color: #ececec;
   padding: 20px;
   border-radius: 20px;
+  width: 100%;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.button-container > * {
+  flex: 0 1 auto;
+  min-width: 150px;
+  margin-top: 1.5rem;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.checkbox-card {
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.checkbox-card--checked {
+  border-color: #959595;
+  background-color: #00000014;
+}
+
+.subtitle-other {
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   width: 100%;
 }

@@ -50,7 +50,7 @@ export const LoginPage = () => {
               <Input
                 bg="white"
                 type="password"
-                placeholder="Password"
+                placeholder="Salasana"
                 width="auto"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}

@@ -97,16 +97,18 @@ export const ResultsPage = () => {
 
   return (
     <div className="page results-page">
-      <h1 className="title">Results</h1>
-      {results.status === "loading" && <p role="status">Loading results…</p>}
+      <h1 className="title">Tulokset</h1>
+      {results.status === "loading" && (
+        <p role="status">Tuloksia ladataan...</p>
+      )}
       {results.status === "error" && <p role="alert">{results.message}</p>}
       {results.status === "empty" && (
-        <p role="status">No tasting results are available yet.</p>
+        <p role="status">Tuloksia ei saatavilla.</p>
       )}
       {results.status === "ready" && (
         <>
           <div className="results-filter">
-            <label htmlFor="tasting-date">Tasting date</label>
+            <label htmlFor="tasting-date">Maistelun päivämäärä</label>
             <input
               type="date"
               id="tasting-date"
@@ -120,15 +122,15 @@ export const ResultsPage = () => {
               onClick={() => setSelectedDate("")}
               disabled={!selectedDate}
             >
-              All dates
+              Kaikki päivämäärät
             </button>
-            <label htmlFor="tasting-glass">Glass</label>
+            <label htmlFor="tasting-glass">Lasi</label>
             <select
               id="tasting-glass"
               value={selectedGlass}
               onChange={(event) => setSelectedGlass(event.target.value)}
             >
-              <option value="">All glasses</option>
+              <option value="">Kaikki lasit</option>
               {availableGlasses.map((glass) => (
                 <option key={glass} value={glass}>
                   Glass {glass}
@@ -137,7 +139,7 @@ export const ResultsPage = () => {
             </select>
           </div>
           {visibleSessions.length === 0 ? (
-            <p role="status">No tasting sessions match these filters.</p>
+            <p role="status">Ei maistelukertoja näillä suodattimilla.</p>
           ) : (
             <>
               <SpiderChart sessions={visibleSessions} />

@@ -82,7 +82,7 @@ describe("ResultsPage filters", () => {
     expect(screen.getByTestId("pie-sessions").textContent).toBe("1,2,3")
     expect(screen.getByTestId("bar-sessions").textContent).toBe("1,2,3")
 
-    fireEvent.change(screen.getByLabelText("Tasting date"), {
+    fireEvent.change(screen.getByLabelText("Maistelun päivämäärä"), {
       target: { value: "2026-11-10" },
     })
 
@@ -90,7 +90,7 @@ describe("ResultsPage filters", () => {
     expect(screen.getByTestId("pie-sessions").textContent).toBe("1,2")
     expect(screen.getByTestId("bar-sessions").textContent).toBe("1,2")
 
-    fireEvent.change(screen.getByLabelText("Glass"), {
+    fireEvent.change(screen.getByLabelText("Lasi"), {
       target: { value: "A" },
     })
 
@@ -98,12 +98,12 @@ describe("ResultsPage filters", () => {
     expect(screen.getByTestId("pie-sessions").textContent).toBe("1")
     expect(screen.getByTestId("bar-sessions").textContent).toBe("1")
 
-    fireEvent.change(screen.getByLabelText("Glass"), {
+    fireEvent.change(screen.getByLabelText("Lasi"), {
       target: { value: "" },
     })
     expect(screen.getByTestId("radar-sessions").textContent).toBe("1,2")
 
-    fireEvent.click(screen.getByRole("button", { name: "All dates" }))
+    fireEvent.click(screen.getByRole("button", { name: "Kaikki päivämäärät" }))
 
     expect(screen.getByTestId("radar-sessions").textContent).toBe("1,2,3")
     expect(screen.getByTestId("pie-sessions").textContent).toBe("1,2,3")

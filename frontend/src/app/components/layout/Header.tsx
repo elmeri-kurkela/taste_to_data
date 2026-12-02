@@ -51,10 +51,13 @@ export const Header = () => {
       </Link>
 
       <Box gap="10px" display="flex">
-        <CustomButton text="Tulokset" onClick={() => navigate("/results")} />
         {!isChecking &&
           (isAuthenticated ? (
             <>
+              <CustomButton
+                text="Tulokset"
+                onClick={() => navigate("/results")}
+              />
               <CustomButton
                 text="Määritä tuotteet"
                 onClick={() => navigate("/cup-identification")}

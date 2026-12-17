@@ -1,5 +1,45 @@
 # Taste to Data
 
+A digital beer tasting form for Campus Brewery at Turku University of Applied
+Sciences. Tasters rate each beer on their own device, and the brewery sees the
+results as charts.
+
+Built by a student team in autumn 2026. The user interface is in Finnish.
+
+![Three steps of the tasting form on a phone](docs/images/tasting-form.png)
+
+## Features
+
+**For tasters**
+
+- A step-by-step form: taster ID and glass, appearance, flavor, then detailed
+  descriptors and an overall score
+- Answers are kept while moving between steps
+- Beers are tasted by glass letter, without showing the product name
+
+**For the brewery**
+
+- Password-protected results, filtered by date and glass
+- Charts for flavor profile, descriptors, appearance and overall score
+- Glasses can be linked to products
+
+![Results page with a flavor profile chart](docs/images/results.png)
+
+_The screenshots use made-up data._
+
+## Technology
+
+| Part     | Built with                                       |
+| -------- | ------------------------------------------------ |
+| Frontend | React, TypeScript, Vite, Chakra UI, Recharts     |
+| Backend  | Node.js, Express, Prisma                         |
+| Database | PostgreSQL                                       |
+| Testing  | Vitest                                           |
+| Running  | Docker Compose                                   |
+
+The API validates every submission again on the server, limits how often forms
+can be sent, and only returns results to a signed-in admin.
+
 ## Setup for a New Developer
 
 Follow these steps after cloning the repository.
@@ -58,6 +98,9 @@ POSTGRES_DB="taste_to_data"
 
 Use different values in `backend/.env` if needed, but keep the PostgreSQL
 values in `docker-compose.yml` and `DATABASE_URL` consistent.
+
+Admin login also needs your own `ADMIN_PASSWORD_HASH` and `JWT_SECRET`.
+`backend/.env.example` explains how to create them.
 
 ### Start PostgreSQL with Docker
 
@@ -158,20 +201,6 @@ The database port is bound to localhost for local administration. For a managed 
 
 To stop the services without deleting database data, run `docker compose down`. Removing the volume requires an explicit `docker compose down -v`.
 
-## Project Overview
-
-The frontend is a React + TypeScript application built with Vite. The backend
-is an Express API that uses Prisma to access PostgreSQL.
-
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
 ## Codex CLI
 
 https://learn.chatgpt.com/docs/codex/cli?site_locale=en
@@ -193,68 +222,3 @@ Codex should use the repository instructions in [`AGENTS.md`](AGENTS.md). In thi
 ## AGENTS.md
 
 [`AGENTS.md`](AGENTS.md) documents the repository-specific instructions for Codex. It defines Codex's purpose, review scope, and strict read-only boundaries. Reviews should provide actionable findings about correctness, security, performance, accessibility, styling, maintainability, and tests, with the most important issues listed first.
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x"
-import reactDom from "eslint-plugin-react-dom"
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
